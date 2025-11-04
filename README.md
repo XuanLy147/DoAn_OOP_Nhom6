@@ -150,7 +150,7 @@ classDiagram
 
 
 # CẤU TRÚC TỔNG THỂ PROJECT
-BookStoreManager/
+QuanLyCuaHangSach/
 ├── src/
 │   ├── main/
 │   │   ├── model/           # 💾 Chứa các lớp dữ liệu (Entity class)
