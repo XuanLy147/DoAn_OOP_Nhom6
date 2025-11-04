@@ -166,7 +166,7 @@ QuanLyCuaHangSach/
 │   │   │   ├── ChiTietHoaDon.java
 │   │   │   ├── PhieuNhap.java
 │   │   │   ├── ChiTietPhieuNhap.java
-│   │   │   ├── Kho.java
+│   │   │   ├── Kho.javam
 │   │   │   ├── ChiTietKho.java
 │   │   │   └── Interface/
 │   │   │       └── ChucNang.java
@@ -194,11 +194,6 @@ QuanLyCuaHangSach/
 │   │   │
 │   │   └── main/            # 🚀 Điểm khởi chạy chương trình
 │   │       └── Main.java
-│   │
-│   └── test/                # 🧪 (Tuỳ chọn) test các class logic
-│       ├── TestSanPham.java
-│       ├── TestHoaDon.java
-│       └── TestFileHelper.java
 │
 ├── data/                    # 📂 Lưu file dữ liệu .txt
 │   ├── sanpham.txt
