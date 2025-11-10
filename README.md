@@ -140,6 +140,7 @@ classDiagram
         them()
         xoa()
         doctuFile()
+        ghivaoFile()
         output()
         themHopLe()
         xoaHopLe()
