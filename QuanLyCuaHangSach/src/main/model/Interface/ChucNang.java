@@ -31,4 +31,7 @@ public interface ChucNang<T> {
 
     // Ghi dữ liệu vào file
     void ghivaoFile();
+
+    //out put
+    void output();
 }
