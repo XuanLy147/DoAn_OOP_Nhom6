@@ -30,5 +30,5 @@ public interface ChucNang<T> {
     void doctuFile();
 
     // Ghi dữ liệu vào file
-    void ghivaofile();
+    void ghivaoFile();
 }
