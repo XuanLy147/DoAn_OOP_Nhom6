@@ -5,6 +5,8 @@ public abstract class NhanVien {
     String tenNV;
     String ngaySinh;
 
+    public static final double luongCoBan = 7000000;
+
     public String getMaNV() {
         return maNV;
     }
