@@ -4,7 +4,7 @@ public class NhanVienThuNgan extends NhanVien {
 
     String vaiTro="Thu Ngân";
     int soNgayNghi;
-    static double luongCoBan=7000000;
+
     public int getSoNgayNghi() {
         return soNgayNghi;
     }
