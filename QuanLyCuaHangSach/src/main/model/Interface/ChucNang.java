@@ -14,7 +14,7 @@ public interface ChucNang<T> {
     // Tìm kiếm theo mã
     T tim(String ma);
 
-    // xuat dữ liệu ra
+    // xuất dữ liệu ra
     void xuat();
 
     // Thống kê dữ liệu
