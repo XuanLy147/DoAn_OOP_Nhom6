@@ -140,6 +140,7 @@ classDiagram
         them()
         xoa()
         doctuFile()
+        ghivaoFile()
         output()
         themHopLe()
         xoaHopLe()
@@ -166,7 +167,7 @@ QuanLyCuaHangSach/
 │   │   │   ├── ChiTietHoaDon.java
 │   │   │   ├── PhieuNhap.java
 │   │   │   ├── ChiTietPhieuNhap.java
-│   │   │   ├── Kho.javam
+│   │   │   ├── Kho.java
 │   │   │   ├── ChiTietKho.java
 │   │   │   └── Interface/
 │   │   │       └── ChucNang.java
