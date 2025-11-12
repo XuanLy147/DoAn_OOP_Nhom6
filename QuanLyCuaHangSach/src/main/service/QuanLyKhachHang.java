@@ -35,30 +35,24 @@ public class QuanLyKhachHang implements ChucNang<KhachHang> {
 
     @Override
     public void sua(KhachHang objMoi) {
-        // Sử dụng MaKH của đối tượng mới để tìm kiếm khách hàng cũ
         String maKHCanSua = objMoi.getMaKH();
         boolean timThay = false;
 
         for (int i = 0; i < danhSachKhachHang.size(); i++) {
             KhachHang khachHangCu = danhSachKhachHang.get(i);
 
-            // 1. Tìm kiếm theo Mã Khách hàng (MaKH là duy nhất)
             if (khachHangCu.getMaKH().equals(maKHCanSua)) {
 
-                // 2. Cập nhật thông tin cho đối tượng TẠI VỊ TRÍ đó
-                // Không cần xóa rồi thêm, chỉ cần gán lại các thuộc tính mới
                 khachHangCu.setTenKH(objMoi.getTenKH());
                 khachHangCu.setSDT(objMoi.getSDT());
                 khachHangCu.setDiaChi(objMoi.getDiaChi());
                 khachHangCu.setDiemTichluy(objMoi.getDiemTichluy());
-                // Cần đảm bảo logic cập nhật điểm tích lũy là chính xác
 
                 timThay = true;
-                break; // Thoát khỏi vòng lặp sau khi sửa thành công
+                break; 
             }
         }
 
-        // 3. Báo cáo kết quả
         if (timThay) {
             System.out.println("Cập nhật thông tin khách hàng có mã " + maKHCanSua + " thành công.");
         } else {
@@ -75,10 +69,10 @@ public class QuanLyKhachHang implements ChucNang<KhachHang> {
     public boolean themHopLe(KhachHang obj) {
         for (KhachHang khachHang : danhSachKhachHang) {
             if (khachHang.getMaKH().equals(obj.getMaKH())) {
-                return false; // Mã khách hàng đã tồn tại
+                return false; 
             }
         }
-        return true; // Mã khách hàng hợp lệ để thêm
+        return true; 
     }
 
     @Override
@@ -88,7 +82,7 @@ public class QuanLyKhachHang implements ChucNang<KhachHang> {
                 return khachHang;
             }
         }
-        return null; // Trả về null nếu không tìm thấy khách hàng
+        return null; 
     }
 
     @Override
@@ -99,16 +93,14 @@ public class QuanLyKhachHang implements ChucNang<KhachHang> {
     @Override
     public void doctuFile() {
         final String FILE_PATH1 = "khachhang.txt";
-        final String DELIMITER = "\\|"; // Ký tự phân cách là dấu |
+        final String DELIMITER = "\\|"; 
         List<String> lines = FileHelper.docFile(FILE_PATH1);
 
         for (String line : lines) {
-            // Kiểm tra dòng rỗng
             if (line.isEmpty()) {
                 continue;
             }
 
-            // 3. Tách chuỗi thành các phần tử (fields)
             String[] parts = line.split(DELIMITER);
             if (parts.length != 5) {
                 System.out.println("Dữ liệu không hợp lệ: " + line);
@@ -133,7 +125,7 @@ public class QuanLyKhachHang implements ChucNang<KhachHang> {
     };
 
     @Override
-    public void output() {
+    public void xuat() {
         System.out.println("Danh sách khách hàng:");
         for (KhachHang khachHang : danhSachKhachHang) {
             System.out.println("Mã KH: " + khachHang.getMaKH() +

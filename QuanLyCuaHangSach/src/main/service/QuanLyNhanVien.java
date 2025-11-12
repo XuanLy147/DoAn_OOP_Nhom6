@@ -5,7 +5,6 @@ import java.util.List;
 
 import main.model.NhanVien;
 import main.util.FileHelper;
-import main.util.scanner;
 import main.model.NhanVienKho;
 import main.model.NhanVienThuNgan;
 import main.model.Interface.ChucNang;
@@ -21,18 +20,12 @@ public class QuanLyNhanVien implements ChucNang<NhanVien> {
 
     @Override
     public void them(NhanVien obj) {
-        String choice;
-        System.out.println("chon loai nhan vien de them thu ngan hoac kho ");
-        choice = scanner.scan.nextLine();
-        scanner.scan.nextLine(); // Consume newline
         if (themHopLe(obj)) {
             if (obj instanceof NhanVienThuNgan) {
-                // Giả sử đối tượng này đã được tạo với các thuộc tính riêng biệt.
                 danhSachNVThuNgan.add((NhanVienThuNgan) obj);
             } else if (obj instanceof NhanVienKho) {
-                // Giả sử đối tượng này đã được tạo với các thuộc tính riêng biệt.
+                danhSachNVKho.add((NhanVienKho) obj);
             }
-            danhSachNVKho.add((NhanVienKho) obj);
         }
     }
 
@@ -61,16 +54,14 @@ public class QuanLyNhanVien implements ChucNang<NhanVien> {
     public void doctuFile() {
         final String FILE_PATH1 = "nhanvienkho.txt";
         final String FILE_PATH2 = "nhanvienthungan.txt";
-        final String DELIMITER = "\\|"; // Ký tự phân cách là dấu |
+        final String DELIMITER = "\\|";
         List<String> lines = FileHelper.docFile(FILE_PATH1);
 
         for (String line : lines) {
-            // Kiểm tra dòng rỗng
             if (line.isEmpty()) {
                 continue;
             }
 
-            // 3. Tách chuỗi thành các phần tử (fields)
             String[] parts = line.split(DELIMITER);
             if (parts.length != 4) {
                 System.out.println("Dữ liệu không hợp lệ: " + line);
@@ -81,19 +72,16 @@ public class QuanLyNhanVien implements ChucNang<NhanVien> {
             String ngaySinh = parts[2];
             double heSoNangNhoc = Double.parseDouble(parts[3]);
 
-            // 4. Tạo đối tượng NhanVien và thêm vào danh sách
             NhanVienKho nv = new NhanVienKho(maNV, tenNV, ngaySinh, heSoNangNhoc);
             danhSachNVKho.add(nv);
         }
         List<String> lines2 = FileHelper.docFile(FILE_PATH2);
 
-        for (String line2 : lines) {
-            // Kiểm tra dòng rỗng
+        for (String line2 : lines2) {
             if (line2.isEmpty()) {
                 continue;
             }
 
-            // 3. Tách chuỗi thành các phần tử (fields)
             String[] parts = line2.split(DELIMITER);
             if (parts.length != 4) {
                 System.out.println("Dữ liệu không hợp lệ: " + line2);
@@ -104,7 +92,6 @@ public class QuanLyNhanVien implements ChucNang<NhanVien> {
             String ngaySinh = parts[2];
             int soNgayNghi = Integer.parseInt(parts[3]);
 
-            // 4. Tạo đối tượng NhanVien và thêm vào danh sách
             NhanVienThuNgan nv = new NhanVienThuNgan(maNV, tenNV, ngaySinh, soNgayNghi);
             danhSachNVThuNgan.add(nv);
         }
@@ -120,7 +107,7 @@ public class QuanLyNhanVien implements ChucNang<NhanVien> {
     };
 
     @Override
-    public void output() {
+    public void xuat() {
         System.out.println("----- Danh sách Nhân Viên Kho -----");
         for (NhanVien nv : danhSachNVKho) {
             System.out.println("Ma nhan vien: " + nv.getMaNV());
@@ -147,40 +134,33 @@ public class QuanLyNhanVien implements ChucNang<NhanVien> {
         String maNVCanSua = objMoi.getMaNV();
         boolean timThay = false;
 
-        // 1. DUYỆT VÀ SỬA TRONG DANH SÁCH NHÂN VIÊN THU NGÂN
         for (int i = 0; i < danhSachNVThuNgan.size(); i++) {
             NhanVienThuNgan nvCu = danhSachNVThuNgan.get(i);
 
             if (nvCu.getMaNV().equals(maNVCanSua)) {
 
-                // Cập nhật thuộc tính chung (kế thừa từ NhanVien)
                 nvCu.setTenNV(objMoi.getTenNV());
                 nvCu.setNgaySinh(objMoi.getNgaySinh());
 
-                // Kiểm tra và Cập nhật thuộc tính riêng (Sử dụng instanceof)
                 if (objMoi instanceof NhanVienThuNgan) {
                     NhanVienThuNgan nvMoi = (NhanVienThuNgan) objMoi;
                     nvCu.setSoNgayNghi(nvMoi.getSoNgayNghi());
                 }
-                // Nếu objMoi là NhanVienKho, ta không làm gì, chỉ cập nhật thuộc tính chung
 
                 timThay = true;
                 break;
             }
         }
 
-        // 2. NẾU CHƯA TÌM THẤY, DUYỆT VÀ SỬA TRONG DANH SÁCH NHÂN VIÊN KHO
         if (!timThay) {
             for (int i = 0; i < danhSachNVKho.size(); i++) {
                 NhanVienKho nvCu = danhSachNVKho.get(i);
 
                 if (nvCu.getMaNV().equals(maNVCanSua)) {
 
-                    // Cập nhật thuộc tính chung (kế thừa từ NhanVien)
                     nvCu.setTenNV(objMoi.getTenNV());
                     nvCu.setNgaySinh(objMoi.getNgaySinh());
 
-                    // Kiểm tra và Cập nhật thuộc tính riêng (Sử dụng instanceof)
                     if (objMoi instanceof NhanVienKho) {
                         NhanVienKho nvMoi = (NhanVienKho) objMoi;
                         nvCu.setHeSoNangNhoc(nvMoi.getHeSoNangNhoc());
@@ -192,7 +172,6 @@ public class QuanLyNhanVien implements ChucNang<NhanVien> {
             }
         }
 
-        // 3. BÁO CÁO KẾT QUẢ
         if (timThay) {
             System.out.println("Cập nhật thông tin nhân viên có mã " + maNVCanSua + " thành công.");
         } else {
@@ -206,42 +185,6 @@ public class QuanLyNhanVien implements ChucNang<NhanVien> {
         System.out.println("Tong so nhan vien thu ngan: " + danhSachNVThuNgan.size());
     };
 
-    /*
-     * public void locNV(String tieuChi) {
-     * System.out.println("----- Danh sách Nhân Viên Kho Đã Lọc Theo " + tieuChi +
-     * " -----");
-     * for (NhanVien nv : danhSachNVKho) {
-     * if (nv.getTenNV().contains(tieuChi) || nv.getMaNV().contains(tieuChi)) {
-     * System.out.println("Ma nhan vien: " + nv.getMaNV());
-     * System.out.println("Ten nhan vien: " + nv.getTenNV());
-     * System.out.println("Ngay sinh: " + nv.getNgaySinh());
-     * System.out.println("---------------------------");
-     * }
-     * if (nv.getNgaySinh().contains(tieuChi)) {
-     * System.out.println("Ma nhan vien: " + nv.getMaNV());
-     * System.out.println("Ten nhan vien: " + nv.getTenNV());
-     * System.out.println("Ngay sinh: " + nv.getNgaySinh());
-     * System.out.println("---------------------------");
-     * }
-     * }
-     * System.out.println("----- Danh sách Nhân Viên Thu Ngân Đã Lọc Theo " +
-     * tieuChi + " -----");
-     * for (NhanVien nv : danhSachNVKho) {
-     * if (nv.getTenNV().contains(tieuChi) || nv.getMaNV().contains(tieuChi)) {
-     * System.out.println("Ma nhan vien: " + nv.getMaNV());
-     * System.out.println("Ten nhan vien: " + nv.getTenNV());
-     * System.out.println("Ngay sinh: " + nv.getNgaySinh());
-     * System.out.println("---------------------------");
-     * }
-     * if (nv.getNgaySinh().contains(tieuChi)) {
-     * System.out.println("Ma nhan vien: " + nv.getMaNV());
-     * System.out.println("Ten nhan vien: " + nv.getTenNV());
-     * System.out.println("Ngay sinh: " + nv.getNgaySinh());
-     * System.out.println("---------------------------");
-     * }
-     * }
-     * };
-     */
 
     @Override
     public boolean themHopLe(NhanVien obj) {
@@ -256,12 +199,12 @@ public class QuanLyNhanVien implements ChucNang<NhanVien> {
         }
         for (NhanVien nv : danhSachNVThuNgan) {
             if (nv.getMaNV().equals(obj.getMaNV())) {
-                return false; // Mã nhân viên đã tồn tại
+                return false; 
             }
         }
         for (NhanVien nv2 : danhSachNVKho) {
             if (nv2.getMaNV().equals(obj.getMaNV())) {
-                return false; // Mã nhân viên đã tồn tại
+                return false; 
             } else
                 return true;
         }
