@@ -2,7 +2,6 @@ package main.model;
 
 public class NhanVienThuNgan extends NhanVien {
 
-    String vaiTro="Thu Ngân";
     int soNgayNghi;
 
     public int getSoNgayNghi() {
