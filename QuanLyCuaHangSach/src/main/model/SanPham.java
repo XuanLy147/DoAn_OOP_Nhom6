@@ -1,29 +1,45 @@
 package main.model;
 
-public abstract class SanPham implements ChucNang {
-    private String maSP;
-    private String tenSP;
-    private double giaBan;
-    private int namXuatBan;
+// Lớp cha tổng quát nhất cho các loại sản phẩm
+public abstract class SanPham {
+    protected String tenSP;
+    protected String loaiSP;
+    protected double giaBan;
 
-    public SanPham() {}
-
-    public SanPham(String maSP, String tenSP, double giaBan, int namXuatBan) {
-        this.maSP = maSP;
+    // Constructor
+    public SanPham(String tenSP, String loaiSP, double giaBan) {
         this.tenSP = tenSP;
+        this.loaiSP = loaiSP;
         this.giaBan = giaBan;
-        this.namXuatBan = namXuatBan;
     }
 
-    // Getter
-    public String getMaSP() { return maSP; }
-    public String getTenSP() { return tenSP; }
-    public double getGiaBan() { return giaBan; }
-    public int getNamXuatBan() { return namXuatBan; }
+    // Getter & Setter
+    public String getTenSP() {
+        return tenSP;
+    }
 
-    // Setter
-    public void setMaSP(String maSP) { this.maSP = maSP; }
-    public void setTenSP(String tenSP) { this.tenSP = tenSP; }
-    public void setGiaBan(double giaBan) { this.giaBan = giaBan; }
-    public void setNamXuatBan(int namXuatBan) { this.namXuatBan = namXuatBan; }
+    public String getLoaiSP() {
+        return loaiSP;
+    }
+
+    public double getGiaBan() {
+        return giaBan;
+    }
+
+    public void setTenSP(String tenSP) {
+        this.tenSP = tenSP;
+    }
+
+    public void setLoaiSP(String loaiSP) {
+        this.loaiSP = loaiSP;
+    }
+
+    public void setGiaBan(double giaBan) {
+        this.giaBan = giaBan;
+    }
+
+    // Phương thức xuất cơ bản
+    public void xuat() {
+        System.out.printf("Tên: %s | Loại: %s | Giá: %.2f%n", tenSP, loaiSP, giaBan);
+    }
 }
