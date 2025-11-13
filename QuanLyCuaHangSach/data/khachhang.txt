@@ -1,0 +1,10 @@
+KH001; Nguyễn Văn A; 0912345678; 12 Lê Lợi, Q1;10000
+KH002; Trần Thị B; 0987654321; 45 Nguyễn Trãi, Q5;300
+KH003; Lê Minh C; 0909123456; 22 Hai Bà Trưng, Q3;100
+KH004; Phạm Quốc D; 0977123123; 80 Nguyễn Huệ, Q1;100
+KH005; Đỗ Thanh E; 0933123456; 15 Lê Văn Sỹ, Q10;90
+KH006; Nguyễn Hữu F; 0911223344; 10 Điện Biên Phủ, Q3;110
+KH007; Trần Mỹ G; 0909988777; 27 Nguyễn Thiện Thuật, Q3;120
+KH008; Lê Văn H; 0922334455; 18 Nguyễn Kiệm, Phú Nhuận;100
+KH009; Phạm Hồng I; 0944556677; 50 CMT8, Q10;200
+KH010; Đinh Quốc K; 0977332211; 22 Lê Duẩn, Q1;100
