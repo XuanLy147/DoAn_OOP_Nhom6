@@ -1,4 +1,4 @@
-package main.model.Interface;
+package main.service.Interface;
 
 public interface ChucNang<T> {
 

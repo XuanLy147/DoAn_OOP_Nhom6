@@ -1,11 +1,11 @@
 package main.service;
 
 import main.model.KhachHang;
+import main.service.Interface.ChucNang;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import main.model.Interface.ChucNang;
 import main.util.FileHelper;
 
 public class QuanLyKhachHang implements ChucNang<KhachHang> {

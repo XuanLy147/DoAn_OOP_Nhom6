@@ -3,52 +3,58 @@ package main.service;
 import java.io.*;
 import java.util.*;
 import main.model.ChiTietSP;
-import main.model.Interface.ChucNang;
+import main.service.Interface.ChucNang;
 
 public class QuanLySanPham implements ChucNang<ChiTietSP> {
 
     private List<ChiTietSP> danhSach = new ArrayList<>();
     private final String FILE_NAME = "sanpham.txt";
 
-   
-    //  Các chức năng CRUD
-   
-
+    
+    // THÊM SẢN PHẨM
+    
     @Override
     public void them(ChiTietSP sp) {
         if (themHopLe(sp)) {
             danhSach.add(sp);
             System.out.println(" Thêm sản phẩm thành công!");
         } else {
-            System.out.println(" Sản phẩm đã tồn tại, không thể thêm!");
+            System.out.println(" Mã sản phẩm đã tồn tại, không thể thêm!");
         }
     }
 
+    
+    // SỬA SẢN PHẨM
+    
     @Override
-    public void sua(ChiTietSP sp) {
-        ChiTietSP old = tim(sp.getMaSP());
-        if (old != null) {
-            old.setTenSP(sp.getTenSP());
-            old.setLoaiSP(sp.getLoaiSP());
-            old.setGiaBan(sp.getGiaBan());
-            old.setNamXuatBan(sp.getNamXuatBan());
-            old.setNhaXuatBan(sp.getNhaXuatBan());
-            System.out.println(" Sửa thành công!");
+    public void sua(ChiTietSP spMoi) {
+        ChiTietSP spCu = tim(spMoi.getMaSP());
+        if (spCu != null) {
+            spCu.setTenSP(spMoi.getTenSP());
+            spCu.setGia(spMoi.getGia());
+            spCu.setSoLuong(spMoi.getSoLuong());
+            System.out.println(" Sửa sản phẩm thành công!");
         } else {
-            System.out.println(" Không tìm thấy sản phẩm!");
+            System.out.println(" Không tìm thấy sản phẩm để sửa!");
         }
     }
 
+    
+    // XÓA SẢN PHẨM
+    
     @Override
     public void xoa(ChiTietSP sp) {
         if (xoaHopLe(sp)) {
             danhSach.remove(sp);
-            System.out.println(" Xóa thành công!");
+            System.out.println(" Xóa sản phẩm thành công!");
         } else {
-            System.out.println(" Không thể xóa (không tồn tại)!");
+            System.out.println(" Không thể xóa, sản phẩm không tồn tại!");
         }
     }
 
+    
+    // TÌM SẢN PHẨM THEO MÃ
+    
     @Override
     public ChiTietSP tim(String ma) {
         for (ChiTietSP sp : danhSach) {
@@ -59,27 +65,43 @@ public class QuanLySanPham implements ChucNang<ChiTietSP> {
         return null;
     }
 
+    
+    // XUẤT DANH SÁCH
+    
     @Override
     public void xuat() {
         if (danhSach.isEmpty()) {
-            System.out.println(" Danh sách rỗng!");
+            System.out.println(" Danh sách sản phẩm trống!");
             return;
         }
         System.out.println("===== DANH SÁCH SẢN PHẨM =====");
         for (ChiTietSP sp : danhSach) {
-            sp.xuat();
+            System.out.println(sp);
         }
     }
 
+    
+    // THỐNG KÊ
+    
     @Override
     public void thongKe() {
-        double tong = 0;
-        for (ChiTietSP sp : danhSach) {
-            tong += sp.getGiaBan();
+        if (danhSach.isEmpty()) {
+            System.out.println(" Chưa có dữ liệu để thống kê!");
+            return;
         }
-        System.out.printf("Tổng số sản phẩm: %d | Tổng giá trị: %.2f%n", danhSach.size(), tong);
+
+        double tongGiaTri = 0;
+        for (ChiTietSP sp : danhSach) {
+            tongGiaTri += sp.getThanhTien();
+        }
+
+        System.out.printf(" Tổng số sản phẩm: %d | Tổng giá trị hàng tồn: %.2f%n",
+                danhSach.size(), tongGiaTri);
     }
 
+    
+    // KIỂM TRA HỢP LỆ
+    
     @Override
     public boolean themHopLe(ChiTietSP sp) {
         return tim(sp.getMaSP()) == null;
@@ -87,44 +109,48 @@ public class QuanLySanPham implements ChucNang<ChiTietSP> {
 
     @Override
     public boolean xoaHopLe(ChiTietSP sp) {
-        return danhSach.contains(sp);
+        return tim(sp.getMaSP()) != null;
     }
 
-    //  Xử lý file
-
+    
+    // ĐỌC FILE
+    
     @Override
     public void doctuFile() {
         danhSach.clear();
         try (BufferedReader br = new BufferedReader(new FileReader(FILE_NAME))) {
             String line;
             while ((line = br.readLine()) != null) {
-                String[] arr = line.split(",");
-                if (arr.length == 6) {
-                    ChiTietSP sp = new ChiTietSP(
-                            arr[0],
-                            arr[1],
-                            arr[2],
-                            Double.parseDouble(arr[3]),
-                            Integer.parseInt(arr[4]),
-                            arr[5]);
-                    danhSach.add(sp);
+                String[] parts = line.split(",");
+                if (parts.length == 4) {
+                    String ma = parts[0].trim();
+                    String ten = parts[1].trim();
+                    double gia = Double.parseDouble(parts[2].trim());
+                    int sl = Integer.parseInt(parts[3].trim());
+                    danhSach.add(new ChiTietSP(ma, ten, gia, sl));
                 }
             }
-            System.out.println("Đọc dữ liệu từ file thành công!");
+            System.out.println(" Đọc dữ liệu từ file thành công!");
         } catch (IOException e) {
-            System.out.println(" Không tìm thấy file, tạo mới khi ghi.");
+            System.out.println(" Không tìm thấy file dữ liệu, sẽ tạo mới khi ghi!");
+        } catch (Exception ex) {
+            System.out.println(" Lỗi khi đọc file: " + ex.getMessage());
         }
     }
 
+    
+    // GHI FILE
+    
     @Override
     public void ghivaoFile() {
         try (PrintWriter pw = new PrintWriter(new FileWriter(FILE_NAME))) {
             for (ChiTietSP sp : danhSach) {
-                pw.println(sp.toDataString());
+                pw.printf("%s,%s,%.2f,%d%n",
+                        sp.getMaSP(), sp.getTenSP(), sp.getGia(), sp.getSoLuong());
             }
             System.out.println(" Ghi dữ liệu vào file thành công!");
         } catch (IOException e) {
-            System.out.println(" Lỗi ghi file: " + e.getMessage());
+            System.out.println(" Lỗi khi ghi file: " + e.getMessage());
         }
     }
 }

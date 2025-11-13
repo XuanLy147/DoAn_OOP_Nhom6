@@ -7,7 +7,7 @@ import main.model.NhanVien;
 import main.util.FileHelper;
 import main.model.NhanVienKho;
 import main.model.NhanVienThuNgan;
-import main.model.Interface.ChucNang;
+import main.service.Interface.ChucNang;
 
 public class QuanLyNhanVien implements ChucNang<NhanVien> {
     public ArrayList<NhanVienKho> danhSachNVKho;
