@@ -12,6 +12,8 @@ import main.model.Interface.ChucNang;
 public class QuanLyNhanVien implements ChucNang<NhanVien> {
     public ArrayList<NhanVienKho> danhSachNVKho;
     public ArrayList<NhanVienThuNgan> danhSachNVThuNgan;
+    final String FILE_PATH1 = "QuanLyCuaHangSach/data/nhanvienkho.txt";
+    final String FILE_PATH2 = "QuanLyCuaHangSach/data/nhanvienthungan.txt";
 
     public QuanLyNhanVien() {
         this.danhSachNVKho = new ArrayList<>();
@@ -52,54 +54,24 @@ public class QuanLyNhanVien implements ChucNang<NhanVien> {
 
     @Override
     public void doctuFile() {
-        final String FILE_PATH1 = "nhanvienkho.txt";
-        final String FILE_PATH2 = "nhanvienthungan.txt";
-        final String DELIMITER = "\\|";
-        List<String> lines = FileHelper.docFile(FILE_PATH1);
 
-        for (String line : lines) {
-            if (line.isEmpty()) {
-                continue;
-            }
-
-            String[] parts = line.split(DELIMITER);
-            if (parts.length != 4) {
-                System.out.println("Dữ liệu không hợp lệ: " + line);
-                continue;
-            }
-            String maNV = parts[0];
-            String tenNV = parts[1];
-            String ngaySinh = parts[2];
-            double heSoNangNhoc = Double.parseDouble(parts[3]);
-
-            NhanVienKho nv = new NhanVienKho(maNV, tenNV, ngaySinh, heSoNangNhoc);
-            danhSachNVKho.add(nv);
+        danhSachNVThuNgan.clear();
+        List<String> linestn = FileHelper.docFile(FILE_PATH2);
+        for (String line : linestn) {
+            NhanVienThuNgan tn = NhanVienThuNgan.fromString(line);
+            if (tn != null)
+                danhSachNVThuNgan.add(tn);
         }
-        List<String> lines2 = FileHelper.docFile(FILE_PATH2);
-
-        for (String line2 : lines2) {
-            if (line2.isEmpty()) {
-                continue;
-            }
-
-            String[] parts = line2.split(DELIMITER);
-            if (parts.length != 4) {
-                System.out.println("Dữ liệu không hợp lệ: " + line2);
-                continue;
-            }
-            String maNV = parts[0];
-            String tenNV = parts[1];
-            String ngaySinh = parts[2];
-            int soNgayNghi = Integer.parseInt(parts[3]);
-
-            NhanVienThuNgan nv = new NhanVienThuNgan(maNV, tenNV, ngaySinh, soNgayNghi);
-            danhSachNVThuNgan.add(nv);
+        danhSachNVKho.clear();
+        List<String> linesk = FileHelper.docFile(FILE_PATH2);
+        for (String line : linesk) {
+            NhanVienKho k = NhanVienKho.fromString(line);
+            if (k != null)
+                danhSachNVKho.add(k);
         }
     };
 
     public void ghivaoFile() {
-        final String FILE_PATH1 = "nhanvienkho.txt";
-        final String FILE_PATH2 = "nhanvienthungan.txt";
         FileHelper.ghiFile(FILE_PATH1, danhSachNVKho);
         System.out.println("da ghi file nhan vien kho");
         FileHelper.ghiFile(FILE_PATH2, danhSachNVThuNgan);
@@ -185,7 +157,6 @@ public class QuanLyNhanVien implements ChucNang<NhanVien> {
         System.out.println("Tong so nhan vien thu ngan: " + danhSachNVThuNgan.size());
     };
 
-
     @Override
     public boolean themHopLe(NhanVien obj) {
         if (obj.getMaNV() == null || obj.getMaNV().isEmpty()) {
@@ -199,12 +170,12 @@ public class QuanLyNhanVien implements ChucNang<NhanVien> {
         }
         for (NhanVien nv : danhSachNVThuNgan) {
             if (nv.getMaNV().equals(obj.getMaNV())) {
-                return false; 
+                return false;
             }
         }
         for (NhanVien nv2 : danhSachNVKho) {
             if (nv2.getMaNV().equals(obj.getMaNV())) {
-                return false; 
+                return false;
             } else
                 return true;
         }
@@ -246,6 +217,6 @@ public class QuanLyNhanVien implements ChucNang<NhanVien> {
                 return nv;
             }
         }
-    return null;
+        return null;
     }
 }
