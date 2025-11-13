@@ -1,10 +1,2 @@
-SP001; Sách Lập Trình Java Cơ Bản; Sách; 120000; 50; KHO01
-SP002; Sách Cấu Trúc Dữ Liệu & Giải Thuật; Sách; 150000; 35; KHO01
-SP003; Tạp chí Công nghệ Số; Tạp chí; 40000; 70; KHO02
-SP004; Bút Bi Thiên Long TL-08; Văn phòng phẩm; 5000; 200; KHO02
-SP005; Sổ Tay Sinh Viên A5; Văn phòng phẩm; 15000; 100; KHO02
-SP006; Sách Học Máy và Trí Tuệ Nhân Tạo; Sách; 180000; 20; KHO01
-SP007; Tạp chí Thế Giới Lập Trình; Tạp chí; 35000; 60; KHO02
-SP008; Thước Kẻ 30cm; Văn phòng phẩm; 8000; 150; KHO03
-SP009; Sách Thiết Kế Web Với HTML-CSS; Sách; 130000; 40; KHO01
-SP010; Tập Viết 200 Trang; Văn phòng phẩm; 10000; 120; KHO03
+
+
