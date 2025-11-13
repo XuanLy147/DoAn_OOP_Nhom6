@@ -1,45 +1,73 @@
 package main.model;
 
 // Lớp cha tổng quát nhất cho các loại sản phẩm
-public abstract class SanPham {
-    protected String tenSP;
-    protected String loaiSP;
-    protected double giaBan;
+public class SanPham {
 
-    // Constructor
-    public SanPham(String tenSP, String loaiSP, double giaBan) {
-        this.tenSP = tenSP;
+    private String loaiSP;
+    private String maSP;
+    private String tenSP;
+    private double gia;
+
+    public SanPham(String loaiSP, String maSP, String tenSP, double gia) {
         this.loaiSP = loaiSP;
-        this.giaBan = giaBan;
-    }
-
-    // Getter & Setter
-    public String getTenSP() {
-        return tenSP;
+        this.maSP = maSP;
+        this.tenSP = tenSP;
+        this.gia = gia;
     }
 
     public String getLoaiSP() {
         return loaiSP;
     }
 
-    public double getGiaBan() {
-        return giaBan;
+    public void setLoaiSP(String loaiSP) {
+        this.loaiSP = loaiSP;
+    }
+
+    public String getMaSP() {
+        return maSP;
+    }
+
+    public void setMaSP(String maSP) {
+        this.maSP = maSP;
+    }
+
+    public String getTenSP() {
+        return tenSP;
     }
 
     public void setTenSP(String tenSP) {
         this.tenSP = tenSP;
     }
 
-    public void setLoaiSP(String loaiSP) {
-        this.loaiSP = loaiSP;
+    public double getGia() {
+        return gia;
     }
 
-    public void setGiaBan(double giaBan) {
-        this.giaBan = giaBan;
+    public void setGia(double gia) {
+        this.gia = gia;
     }
 
-    // Phương thức xuất cơ bản
-    public void xuat() {
-        System.out.printf("Tên: %s | Loại: %s | Giá: %.2f%n", tenSP, loaiSP, giaBan);
+    @Override
+    public String toString() {
+        return this.loaiSP + ";" + this.maSP + ";" + this.tenSP + ";" + this.gia;
     }
+
+    public static SanPham fromString(String line) {
+        try {
+            String[] parts = line.split(";");
+            if (parts.length != 4) {
+                return null;
+            }
+            String loaiSP = parts[0];
+            String maSP = parts[1];
+            String tenSP = parts[2];
+            double gia = Double.parseDouble(parts[3]);
+
+            return new SanPham(loaiSP, maSP, tenSP, gia);
+        } catch (Exception e) {
+            System.out.println("Lỗi parse SanPham: " + e.getMessage());
+            return null;
+        }
+    }
+
 }

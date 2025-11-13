@@ -2,14 +2,12 @@ package main.service;
 
 import main.model.PhieuNhap;
 import main.model.ChiTietPhieuNhap;
-import main.model.HoaDon;
-import main.model.Interface.ChucNang;
+import main.service.Interface.ChucNang;
 import main.util.FileHelper;
-import main.service.QuanLyKho;
 
 import java.util.*;
 
-public class QuanLyPhieuNhap implements ChucNang<PhieuNhap> {
+public final class QuanLyPhieuNhap implements ChucNang<PhieuNhap> {
 
     private final String FILE_PN = "data/phieunhap.txt";
     private final String FILE_CT_PN = "data/chitiet_phieunhap.txt";
@@ -35,39 +33,20 @@ public class QuanLyPhieuNhap implements ChucNang<PhieuNhap> {
 
     @Override
     public boolean themHopLe(PhieuNhap pn) {
-        if (tim(pn.getMaPN()) != null)
-            return false;
-        them(pn);
-        return true;
+        return tim(pn.getMaPN()) == null;
     }
 
     @Override
     public void sua(PhieuNhap pn) {
-        for (int i = 0; i < dsPhieuNhap.size(); i++) {
-            if (dsPhieuNhap.get(i).getMaPN().equals(pn.getMaPN())) {
-                ArrayList<ChiTietPhieuNhap> chiTietCu = dsPhieuNhap.get(i).getDsChiTiet();
-                dsPhieuNhap.set(i, pn);
-                for (ChiTietPhieuNhap ct : chiTietCu) // Gắn lại chi tiết cũ
-                    dsPhieuNhap.get(i).themChiTiet(ct);
-
-                ghiPhieuNhap();
-                break;
-            }
-        }
     }
 
     @Override
     public void xoa(PhieuNhap pn) {
-        dsPhieuNhap.removeIf(p -> p.getMaPN().equals(pn.getMaPN()));
-        ghivaoFile();
     }
 
     @Override
     public boolean xoaHopLe(PhieuNhap pn) {
-        if (tim(pn.getMaPN()) == null)
-            return false;
-        xoa(pn);
-        return true;
+        return false;
     }
 
     @Override
@@ -206,7 +185,7 @@ public class QuanLyPhieuNhap implements ChucNang<PhieuNhap> {
         }
 
         // Nếu ổn thì cộng hàng vào kho
-        qlKho.tangSoLuong(ctMoi.getMaSP(), ctMoi.getSoLuong());
+        qlKho.thaydoiTonKho(ctMoi.getMaSP(), ctMoi.getSoLuong());
 
         // Thêm chi tiết vào ĐỐI TƯỢNG Phiếu nhập
         pn.themChiTiet(ctMoi);
@@ -214,113 +193,6 @@ public class QuanLyPhieuNhap implements ChucNang<PhieuNhap> {
         // Lưu lại file chitiet_phieunhap.txt (thông qua hàm ghivaoFile)
         ghivaoFile();
         System.out.println("Thêm sản phẩm " + ctMoi.getMaSP() + " vào phiếu nhập " + maPN + " thành công.");
-        return true;
-    }
-
-    public boolean suaChiTietPhieuNhap(String maPN, String maSP, int soLuongMoi, QuanLyKho qlKho) {
-        // Nếu số lượng mới <= 0, thì coi như là xóa
-        if (soLuongMoi <= 0) {
-            return xoaChiTietPhieuNhap(maPN, maSP, qlKho);
-        }
-
-        // Tìm phiếu nhập
-        PhieuNhap pn = tim(maPN);
-        if (pn == null) {
-            System.out.println("Lỗi: Không tìm thấy phiếu nhập " + maPN);
-            return false;
-        }
-
-        // Tìm chi tiết sản phẩm trong phiếu nhập đó
-        ChiTietPhieuNhap ctCanSua = null;
-        for (ChiTietPhieuNhap ct : pn.getDsChiTiet()) {
-            if (ct.getMaSP().equals(maSP)) {
-                ctCanSua = ct;
-                break;
-            }
-        }
-
-        if (ctCanSua == null) {
-            System.out.println("Lỗi: Không tìm thấy sản phẩm " + maSP + " trong phiếu nhập " + maPN);
-            return false;
-        }
-
-        // Tính toán chênh lệch số lượng để điều chỉnh kho
-        int soLuongCu = ctCanSua.getSoLuong();
-        int chenhLech = soLuongMoi - soLuongCu;
-
-        if (chenhLech > 0) {
-            // NHẬP THÊM
-            // Cộng thêm hàng vào kho
-            qlKho.tangSoLuong(maSP, chenhLech);
-
-        } else if (chenhLech < 0) {
-            // HỦY NHẬP BỚT
-            // (chenhLech là số âm, nên -chenhLech là số dương)
-            int soLuongGiam = -chenhLech;
-
-            // Kiểm tra kho xem có đủ hàng để "hủy" không (tránh âm kho)
-            int soLuongTon = qlKho.soLuongTon(maSP);
-            if (soLuongGiam > soLuongTon) {
-                System.out.println("Lỗi: Không thể giảm " + soLuongGiam + " sản phẩm " + maSP);
-                System.out.println("   (Trong kho chỉ còn " + soLuongTon + ")");
-                return false;
-            }
-            // Trừ hàng khỏi kho
-            qlKho.giamSoLuong(maSP, soLuongGiam);
-        }
-
-        // Cập nhật số lượng mới vào ĐỐI TƯỢNG
-        ctCanSua.setSoLuong(soLuongMoi);
-
-        // Lưu lại file
-        ghivaoFile();
-        System.out.println("Cập nhật sản phẩm " + maSP + " (phiếu nhập " + maPN + ") thành số lượng " + soLuongMoi
-                + " thành công.");
-        return true;
-    }
-
-    public boolean xoaChiTietPhieuNhap(String maPN, String maSP, QuanLyKho qlKho) {
-        // Tìm phiếu nhập
-        PhieuNhap pn = tim(maPN);
-        if (pn == null) {
-            System.out.println("Lỗi: Không tìm thấy phiếu nhập " + maPN);
-            return false;
-        }
-
-        // Tìm chi tiết sản phẩm trong phiếu nhập đó
-        ChiTietPhieuNhap ctCanXoa = null;
-        for (ChiTietPhieuNhap ct : pn.getDsChiTiet()) {
-            if (ct.getMaSP().equals(maSP)) {
-                ctCanXoa = ct;
-                break;
-            }
-        }
-
-        if (ctCanXoa == null) {
-            System.out.println("Lỗi: Không tìm thấy sản phẩm " + maSP + " trong phiếu nhập " + maPN);
-            return false;
-        }
-
-        // Lấy số lượng của sản phẩm sắp xóa để TRỪ khỏi kho
-        int soLuongHuy = ctCanXoa.getSoLuong();
-
-        // Kiểm tra kho xem có đủ hàng để hủy không (tránh âm kho)
-        int soLuongTon = qlKho.soLuongTon(maSP);
-        if (soLuongHuy > soLuongTon) {
-            System.out.println("Lỗi: Không thể hủy nhập " + soLuongHuy + " sản phẩm " + maSP);
-            System.out.println("   (Trong kho chỉ còn " + soLuongTon + ")");
-            return false;
-        }
-
-        // Trừ hàng khỏi kho
-        qlKho.giamSoLuong(maSP, soLuongHuy);
-
-        // Xóa chi tiết ra khỏi ĐỐI TƯỢNG Phiếu nhập
-        pn.getDsChiTiet().remove(ctCanXoa);
-
-        //  Lưu lại file
-        ghivaoFile();
-        System.out.println("Xóa sản phẩm " + maSP + " khỏi phiếu nhập " + maPN + " thành công.");
         return true;
     }
 }

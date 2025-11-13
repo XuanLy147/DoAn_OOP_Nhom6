@@ -3,6 +3,7 @@ package main.model;
 public class ChiTietPhieuNhap {
     private String maPN;
     private String maSP;
+    private String tenSP;
     private int soLuong;
     private double donGia;
 
@@ -10,9 +11,10 @@ public class ChiTietPhieuNhap {
     public ChiTietPhieuNhap() {
     }
 
-    public ChiTietPhieuNhap(String mapn, String masp, int soluong, double dongia) {
+    public ChiTietPhieuNhap(String mapn, String masp, String tensp, int soluong, double dongia) {
         this.maPN = mapn;
         this.maSP = masp;
+        this.tenSP = tensp;
         this.soLuong = soluong;
         this.donGia = dongia;
     }
@@ -32,6 +34,14 @@ public class ChiTietPhieuNhap {
 
     public void setMaSP(String maSP) {
         this.maSP = maSP;
+    }
+
+    public String getTenSP() {
+        return this.tenSP;
+    }
+
+    public void setTenSP(String tenSP) {
+        this.tenSP = tenSP;
     }
 
     public int getSoLuong() {
@@ -56,21 +66,22 @@ public class ChiTietPhieuNhap {
 
     @Override
     public String toString() {
-        return maPN + ";" + maSP + ";" + soLuong + ";" + donGia;
+        return maPN + ";" + maSP + ";" + tenSP + ";" + soLuong + ";" + donGia;
     }
 
     public static ChiTietPhieuNhap fromString(String line) {
         try {
             String[] parts = line.split(";");
-            if (parts.length < 4)
+            if (parts.length != 5)
                 return null;
 
             String maPN = parts[0];
             String maSP = parts[1];
-            int soLuong = Integer.parseInt(parts[2]);
-            double donGia = Double.parseDouble(parts[3]);
+            String tenSP = parts[2];
+            int soLuong = Integer.parseInt(parts[3]);
+            double donGia = Double.parseDouble(parts[4]);
 
-            return new ChiTietPhieuNhap(maPN, maSP, soLuong, donGia);
+            return new ChiTietPhieuNhap(maPN, maSP, tenSP, soLuong, donGia);
         } catch (Exception e) {
             System.out.println("Lỗi parse ChiTietPhieuNhap: " + e.getMessage());
             return null;

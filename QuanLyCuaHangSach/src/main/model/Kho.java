@@ -1,14 +1,23 @@
 package main.model;
 
-public abstract class Kho {
+import java.util.*;
+
+public class Kho {
 
     protected String maKho;
-    protected String tenKho;
+    private String loaiKho;
+    private ArrayList<ChiTietKho> dsChiTietSP;
 
     // Constructor
-    public Kho(String maKho, String tenKho) {
+    public Kho() {
+        this.dsChiTietSP = new ArrayList<>();
+    }
+
+    // Constructor
+    public Kho(String maKho, String loaiKho) {
         this.maKho = maKho;
-        this.tenKho = tenKho;
+        this.loaiKho = loaiKho;
+        this.dsChiTietSP = new ArrayList<>();
     }
 
     // Getter / Setter
@@ -20,19 +29,42 @@ public abstract class Kho {
         this.maKho = maKho;
     }
 
-    public String getTenKho() {
-        return tenKho;
+    public String getloaiKho() {
+        return loaiKho;
     }
 
-    public void setTenKho(String tenKho) {
-        this.tenKho = tenKho;
+    public void setloaiKho(String loaiKho) {
+        this.loaiKho = loaiKho;
+    }
+
+    public ArrayList<ChiTietKho> getdsChiTietSP() {
+        return dsChiTietSP;
+    }
+
+    public void themChiTiet(ChiTietKho ct) {
+        this.dsChiTietSP.add(ct);
     }
 
     @Override
     public String toString() {
-        return "Kho{"
-                + "maKho='" + maKho + '\''
-                + ", tenKho='" + tenKho + '\''
-                + '}';
+        // Thứ tự phải khớp với code đọc file: maKho | loaiKho
+        return this.maKho + ";" + this.loaiKho;
+    }
+
+    public static Kho fromString(String line) {
+        try {
+            String[] parts = line.split(";");
+            if (parts.length != 2) {
+                return null;
+            }
+
+            String maKho = parts[0];
+            String loaiKho = parts[1];
+
+            return new Kho(maKho, loaiKho);
+        } catch (Exception e) {
+            System.out.println("Lỗi parse Kho: " + e.getMessage());
+            return null;
+        }
     }
 }

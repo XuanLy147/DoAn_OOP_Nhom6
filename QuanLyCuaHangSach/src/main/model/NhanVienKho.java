@@ -2,7 +2,7 @@ package main.model;
 
 public class NhanVienKho extends NhanVien {
 
-    double heSoNangNhoc;
+    private double heSoNangNhoc;
 
     public double getHeSoNangNhoc() {
         return heSoNangNhoc;
@@ -16,16 +16,17 @@ public class NhanVienKho extends NhanVien {
     }       
     @Override
     public double tinhLuong() {
-        return luongCoBan *heSoNangNhoc;
+        return luongCoBan * heSoNangNhoc;
     }
     @Override
     public String toString() {
         // Thứ tự phải khớp với code đọc file: Mã | Tên | Ngày Sinh | Hệ số
-        return getMaNV() + "|" + getTenNV() + "|" + getNgaySinh() + "|" + heSoNangNhoc;
+        return getMaNV() + ";" + getTenNV() + ";" + getNgaySinh() + ";" + heSoNangNhoc;
     }
+
     public static NhanVienKho fromString(String line) {
         try {
-            String[] parts = line.split("|");
+            String[] parts = line.split(";");
             if (parts.length != 4)
                 return null;
 

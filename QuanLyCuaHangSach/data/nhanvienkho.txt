@@ -1,20 +1,20 @@
-kh1|Hồ Xuân Lý|21/05/2006|0.45
-kh2|Mai Quốc Dũng|01/03/1994|0.78
-kh3|Đinh Thị Hồng Gấm|18/07/2001|0.33
-kh4|Lý Trung Nghĩa|25/11/1999|0.82
-kh5|Kiều Trâm Anh|09/02/1996|0.55
-kh6|Vũ Trọng Phúc|06/10/2004|0.91
-kh7|Trần Thu Thảo|13/01/1998|0.67
-kh8|Lại Văn Quý|27/05/2000|0.49
-kh9|Nguyễn Ngọc Kim Ngân|20/08/2002|0.71
-kh10|Hoàng Minh Khang|04/04/1995|0.38
-kh11|Bùi Phương Thảo|16/12/2003|0.85
-kh12|Đỗ Văn Hùng|24/09/1997|0.52
-kh13|Phạm Thị Tuyết Mai|07/03/2005|0.63
-kh14|Dương Thanh Tùng|02/11/1994|0.95
-kh15|Võ Ngọc Diễm|11/08/1999|0.41
-kh16|Lê Đức An|29/06/2001|0.77
-kh17|Trương Mỹ Lệ|14/05/2003|0.39
-kh18|Cao Hữu Danh|26/10/1996|0.61
-kh19|Phan Tấn Tài|05/02/2000|0.88
-kh20|Lâm Ngọc Sương|17/07/1998|0.58
+nvk1;Hồ Xuân Lý;21/05/2006;0.45
+nvk2;Mai Quốc Dũng;01/03/1994;0.78
+nvk3;Đinh Thị Hồng Gấm;18/07/2001;0.33
+nvk4;Lý Trung Nghĩa;25/11/1999;0.82
+nvk5;Kiều Trâm Anh;09/02/1996;0.55
+nvk6;Vũ Trọng Phúc;06/10/2004;0.91
+nvk7;Trần Thu Thảo;13/01/1998;0.67
+nvk8;Lại Văn Quý;27/05/2000;0.49
+nvk9;Nguyễn Ngọc Kim Ngân;20/08/2002;0.71
+nvk10;Hoàng Minh Kang;04/04/1995;0.38
+nvk11;Bùi Phương Thảo;16/12/2003;0.85
+nvk12;Đỗ Văn Hùng;24/09/1997;0.52
+nvk13;Phạm Thị Tuyết Mai;07/03/2005;0.63
+nvk14;Dương Thanh Tùng;02/11/1994;0.95
+nvk15;Võ Ngọc Diễm;11/08/1999;0.41
+nvk16;Lê Đức An;29/06/2001;0.77
+nvk17;Trương Mỹ Lệ;14/05/2003;0.39
+nvk18;Cao Hữu Danh;26/10/1996;0.61
+nvk19;Phan Tấn Tài;05/02/2000;0.88
+nvk20;Lâm Ngọc Sương;17/07/1998;0.58

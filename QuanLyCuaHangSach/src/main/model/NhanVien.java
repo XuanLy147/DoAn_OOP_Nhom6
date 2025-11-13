@@ -1,9 +1,9 @@
 package main.model;
 
 public abstract class NhanVien {
-    String maNV;
-    String tenNV;
-    String ngaySinh;
+    private String maNV;
+    private String tenNV;
+    private String ngaySinh;
 
     public static final double luongCoBan = 7000000;
 

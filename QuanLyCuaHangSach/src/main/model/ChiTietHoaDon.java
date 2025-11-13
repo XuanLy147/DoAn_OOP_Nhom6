@@ -1,14 +1,17 @@
 package main.model;
 
 public class ChiTietHoaDon {
+
     private String maHD;
+    private String tenSP;
     private String maSP;
     private int soLuong;
     private double donGia;
 
     // CONSTRUCTOR
-    public ChiTietHoaDon(String maHD, String maSP, int soLuong, double donGia) {
+    public ChiTietHoaDon(String maHD, String tenSP, String maSP, int soLuong, double donGia) {
         this.maHD = maHD;
+        this.tenSP = tenSP;
         this.maSP = maSP;
         this.soLuong = soLuong;
         this.donGia = donGia;
@@ -21,6 +24,14 @@ public class ChiTietHoaDon {
 
     public void setMaHD(String maHD) {
         this.maHD = maHD;
+    }
+
+    public String getTenSP() {
+        return this.tenSP;
+    }
+
+    public void setTenSP(String tenSP) {
+        this.tenSP = tenSP;
     }
 
     public String getMaSP() {
@@ -53,22 +64,25 @@ public class ChiTietHoaDon {
 
     @Override
     public String toString() {
-        return this.maHD + ";" + this.maSP + ";" + this.soLuong + ";" + this.donGia;
+        return this.maHD + ";" + this.tenSP + ";" + this.maSP + ";" + this.soLuong + ";" + this.donGia;
     }
 
     public static ChiTietHoaDon fromString(String line) {
         try {
             String[] parts = line.split(";");
+            if (parts.length != 5) {
+                return null;
+            }
             String maHD = parts[0];
-            String maSP = parts[1];
-            int soLuong = Integer.parseInt(parts[2]);
-            double donGia = Double.parseDouble(parts[3]);
+            String tenSP = parts[1];
+            String maSP = parts[2];
+            int soLuong = Integer.parseInt(parts[3]);
+            double donGia = Double.parseDouble(parts[4]);
 
-            return new ChiTietHoaDon(maHD, maSP, soLuong, donGia);
+            return new ChiTietHoaDon(maHD, tenSP, maSP, soLuong, donGia);
         } catch (Exception e) {
             System.out.println("Lỗi parse ChiTietHoaDon: " + e.getMessage());
             return null;
         }
     }
-
 }

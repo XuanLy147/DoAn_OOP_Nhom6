@@ -30,72 +30,7 @@ public class QuanLyNhanVien implements ChucNang<NhanVien> {
             }
         }
     }
-
-    @Override
-    public void xoa(NhanVien obj) {
-        if (!xoaHopLe(obj)) {
-            System.out.println("khong tim thay nhan vien de xoa");
-            return;
-        }
-        boolean daxoa = false;
-        daxoa = danhSachNVThuNgan.removeIf(nv -> nv.getMaNV().equals(obj.getMaNV()));
-        if (daxoa) {
-            System.out.println("Xóa nhân viên " + obj.getMaNV() + " thành công.");
-            return;
-        }
-        daxoa = danhSachNVKho.removeIf(nv -> nv.getMaNV().equals(obj.getMaNV()));
-        if (daxoa) {
-            System.out.println("Xóa nhân viên " + obj.getMaNV() + " thành công.");
-        } else {
-            System.out.println("Không tìm thấy nhân viên " + obj.getMaNV() + " trong danh sách đã chọn.");
-        }
-
-    };
-
-    @Override
-    public void doctuFile() {
-
-        danhSachNVThuNgan.clear();
-        List<String> linestn = FileHelper.docFile(FILE_PATH2);
-        for (String line : linestn) {
-            NhanVienThuNgan tn = NhanVienThuNgan.fromString(line);
-            if (tn != null)
-                danhSachNVThuNgan.add(tn);
-        }
-        danhSachNVKho.clear();
-        List<String> linesk = FileHelper.docFile(FILE_PATH2);
-        for (String line : linesk) {
-            NhanVienKho k = NhanVienKho.fromString(line);
-            if (k != null)
-                danhSachNVKho.add(k);
-        }
-    };
-
-    public void ghivaoFile() {
-        FileHelper.ghiFile(FILE_PATH1, danhSachNVKho);
-        System.out.println("da ghi file nhan vien kho");
-        FileHelper.ghiFile(FILE_PATH2, danhSachNVThuNgan);
-        System.out.println("da ghi file nhan vien thu ngan");
-    };
-
-    @Override
-    public void xuat() {
-        System.out.println("----- Danh sách Nhân Viên Kho -----");
-        for (NhanVien nv : danhSachNVKho) {
-            System.out.println("Ma nhan vien: " + nv.getMaNV());
-            System.out.println("Ten nhan vien: " + nv.getTenNV());
-            System.out.println("Ngay sinh: " + nv.getNgaySinh());
-            System.out.println("---------------------------");
-        }
-        System.out.println("----- Danh sách Nhân Viên Thu Ngân -----");
-        for (NhanVien nv : danhSachNVThuNgan) {
-            System.out.println("Ma nhan vien: " + nv.getMaNV());
-            System.out.println("Ten nhan vien: " + nv.getTenNV());
-            System.out.println("Ngay sinh: " + nv.getNgaySinh());
-            System.out.println("---------------------------");
-        }
-    };
-
+    
     @Override
     public void sua(NhanVien objMoi) {
         if (objMoi == null || objMoi.getMaNV().isEmpty()) {
@@ -149,6 +84,89 @@ public class QuanLyNhanVien implements ChucNang<NhanVien> {
         } else {
             System.out.println("Lỗi: Không tìm thấy nhân viên có mã " + maNVCanSua + " để sửa.");
         }
+    };
+
+    @Override
+    public void xoa(NhanVien obj) {
+        if (!xoaHopLe(obj)) {
+            System.out.println("khong tim thay nhan vien de xoa");
+            return;
+        }
+        boolean daxoa = false;
+        daxoa = danhSachNVThuNgan.removeIf(nv -> nv.getMaNV().equals(obj.getMaNV()));
+        if (daxoa) {
+            System.out.println("Xóa nhân viên " + obj.getMaNV() + " thành công.");
+            return;
+        }
+        daxoa = danhSachNVKho.removeIf(nv -> nv.getMaNV().equals(obj.getMaNV()));
+        if (daxoa) {
+            System.out.println("Xóa nhân viên " + obj.getMaNV() + " thành công.");
+        } else {
+            System.out.println("Không tìm thấy nhân viên " + obj.getMaNV() + " trong danh sách đã chọn.");
+        }
+
+    }
+
+    public NhanVien tim(String tieuChi) {
+        if (tieuChi == null || tieuChi.isEmpty()) {
+            return null;
+        }
+        for (NhanVien nv : danhSachNVKho) {
+            if (nv.getTenNV().contains(tieuChi) || nv.getMaNV().contains(tieuChi)
+                    || nv.getNgaySinh().contains(tieuChi)) {
+                return nv;
+            }
+        }
+        for (NhanVien nv : danhSachNVThuNgan) {
+            if (nv.getTenNV().contains(tieuChi) || nv.getMaNV().contains(tieuChi)
+                    || nv.getNgaySinh().contains(tieuChi)) {
+                return nv;
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public void xuat() {
+        System.out.println("----- Danh sách Nhân Viên Kho -----");
+        for (NhanVien nv : danhSachNVKho) {
+            System.out.println("Ma nhan vien: " + nv.getMaNV());
+            System.out.println("Ten nhan vien: " + nv.getTenNV());
+            System.out.println("Ngay sinh: " + nv.getNgaySinh());
+            System.out.println("---------------------------");
+        }
+        System.out.println("----- Danh sách Nhân Viên Thu Ngân -----");
+        for (NhanVien nv : danhSachNVThuNgan) {
+            System.out.println("Ma nhan vien: " + nv.getMaNV());
+            System.out.println("Ten nhan vien: " + nv.getTenNV());
+            System.out.println("Ngay sinh: " + nv.getNgaySinh());
+            System.out.println("---------------------------");
+        }
+    }
+
+    @Override
+    public void doctuFile() {
+        danhSachNVThuNgan.clear();
+        List<String> linestn = FileHelper.docFile(FILE_PATH2);
+        for (String line : linestn) {
+            NhanVienThuNgan tn = NhanVienThuNgan.fromString(line);
+            if (tn != null)
+                danhSachNVThuNgan.add(tn);
+        }
+        danhSachNVKho.clear();
+        List<String> linesk = FileHelper.docFile(FILE_PATH2);
+        for (String line : linesk) {
+            NhanVienKho k = NhanVienKho.fromString(line);
+            if (k != null)
+                danhSachNVKho.add(k);
+        }
+    }
+
+    public void ghivaoFile() {
+        FileHelper.ghiFile(FILE_PATH1, danhSachNVKho);
+        System.out.println("da ghi file nhan vien kho");
+        FileHelper.ghiFile(FILE_PATH2, danhSachNVThuNgan);
+        System.out.println("da ghi file nhan vien thu ngan");
     }
 
     @Override
@@ -201,22 +219,4 @@ public class QuanLyNhanVien implements ChucNang<NhanVien> {
         return false;
     }
 
-    public NhanVien tim(String tieuChi) {
-        if (tieuChi == null || tieuChi.isEmpty()) {
-            return null;
-        }
-        for (NhanVien nv : danhSachNVKho) {
-            if (nv.getTenNV().contains(tieuChi) || nv.getMaNV().contains(tieuChi)
-                    || nv.getNgaySinh().contains(tieuChi)) {
-                return nv;
-            }
-        }
-        for (NhanVien nv : danhSachNVThuNgan) {
-            if (nv.getTenNV().contains(tieuChi) || nv.getMaNV().contains(tieuChi)
-                    || nv.getNgaySinh().contains(tieuChi)) {
-                return nv;
-            }
-        }
-        return null;
-    }
 }

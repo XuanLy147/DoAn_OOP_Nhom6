@@ -3,15 +3,16 @@ package main.model;
 import java.util.*;
 
 public class HoaDon {
+
     private String maHD;
     private String ngayLapHD;
     private String maNV;
     private String maKH;
-    private ArrayList<ChiTietHoaDon> dsChiTiet;
+    private ArrayList<ChiTietHoaDon> dsChiTietHD;
 
     // CONSTRUCTOR
     public HoaDon() {
-        this.dsChiTiet = new ArrayList<>();
+        this.dsChiTietHD = new ArrayList<>();
     }
 
     public HoaDon(String mahd, String ngaylaphd, String manv, String makh) {
@@ -19,7 +20,7 @@ public class HoaDon {
         this.ngayLapHD = ngaylaphd;
         this.maNV = manv;
         this.maKH = makh;
-        this.dsChiTiet = new ArrayList<>();
+        this.dsChiTietHD = new ArrayList<>();
     }
 
     // GETTER & SETTER
@@ -55,17 +56,17 @@ public class HoaDon {
         this.maKH = makh;
     }
 
-    public ArrayList<ChiTietHoaDon> getDsChiTiet() {
-        return this.dsChiTiet;
+    public ArrayList<ChiTietHoaDon> getdsChiTietHD() {
+        return this.dsChiTietHD;
     }
 
     public void themChiTiet(ChiTietHoaDon ct) {
-        this.dsChiTiet.add(ct);
+        this.dsChiTietHD.add(ct);
     }
 
     public double tinhTongTien() {
         double tong = 0;
-        for (ChiTietHoaDon ct : this.dsChiTiet) {
+        for (ChiTietHoaDon ct : this.dsChiTietHD) {
             tong += ct.thanhTien();
         }
         return tong;
@@ -79,8 +80,9 @@ public class HoaDon {
     public static HoaDon fromString(String line) {
         try {
             String[] parts = line.split(";");
-            if (parts.length != 4)
+            if (parts.length != 4) {
                 return null;
+            }
 
             String maHD = parts[0];
             String ngayLapHD = parts[1];
