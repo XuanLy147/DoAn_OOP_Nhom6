@@ -1,15 +1,7 @@
 package main.main;
 
-import main.model.HoaDon;
-import main.model.KhachHang;
-import main.model.NhanVienKho;
-import main.model.PhieuNhap;
-import main.model.SanPham;
-import main.service.QuanLyHoaDon;
-import main.service.QuanLyKhachHang;
-import main.service.QuanLyNhanVien;
-import main.service.QuanLyPhieuNhap;
-import main.service.QuanLySanPham;
+import main.model.*;
+import main.service.*;
 import main.util.*;
 
 public class Main {
