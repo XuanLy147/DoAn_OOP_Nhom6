@@ -1,8 +1,6 @@
 package main.service;
 
-import java.io.*;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 import main.model.*;
 import main.service.Interface.ChucNang;
@@ -90,28 +88,27 @@ public final class QuanLyKho implements ChucNang<Kho> {
         }
     }
 
-    // ghi dữ liệu vào file
+    // Đọc dữ liệu từ file
     @Override
-    public void ghivaoFile() {
-        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(FILE_KHO))) {
-            oos.writeObject(dsKho);
-            System.out.println(" Đã ghi dữ liệu vào file!");
-        } catch (IOException e) {
-            System.out.println("Lỗi ghi file!");
+    public void doctuFile() {
+        dsKho.clear();
+        List<String> lines = FileHelper.docFile(FILE_KHO);
+        for (String line : lines) {
+            Kho k = Kho.fromString(line);
+            if (k != null) {
+                dsKho.add(k);
+            }
         }
     }
 
-    // đọc dữ liệu từ file
+    // Ghi dữ liệu vào file
     @Override
-    public void doctuFile() {
-        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(FILE_KHO))) {
-            dsKho = (List<Kho>) ois.readObject();
-            System.out.println(" Đã đọc dữ liệu từ file!");
-        } catch (FileNotFoundException e) {
-            System.out.println("File không tồn tại, sẽ tạo file mới khi ghi dữ liệu.");
-        } catch (IOException | ClassNotFoundException e) {
-            System.out.println("Lỗi đọc file!");
+    public void ghivaoFile() {
+        List<String> lines = new ArrayList<>();
+        for (Kho k : dsKho) {
+            lines.add(k.toString());
         }
+        FileHelper.ghiFile(FILE_KHO, lines);
     }
 
     @Override
