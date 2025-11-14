@@ -1,20 +1,29 @@
 package main.model;
 
-public class ChiTietKho extends Kho {
+public class ChiTietKho {
 
+    private String maKho;
     private String maSP;
     private String tenSP;
     private int soluong;
 
-    // Constructor kế thừa từ Kho
-    public ChiTietKho(String maKho, String tenKho, String maSP, String tenSP, int soluong) {
-        super(maKho, tenKho);
+    // Constructor
+    public ChiTietKho(String maKho, String maSP, String tenSP, int soluong) {
+        this.maKho = maKho;
         this.maSP = maSP;
         this.tenSP = tenSP;
         this.soluong = soluong;
     }
 
     // Getter / Setter
+    public String getMaKho() {
+        return maKho;
+    }
+
+    public void setMaKho(String maKho) {
+        this.maKho = maKho;
+    }
+
     public String getMaSP() {
         return maSP;
     }
@@ -41,23 +50,22 @@ public class ChiTietKho extends Kho {
 
     @Override
     public String toString() {
-        // Thứ tự phải khớp với code đọc file: maSP | tenSP | soluong
-        return this.maSP + ";" + this.tenSP + ";" + this.soluong;
+        // Thứ tự phải khớp với code đọc file: maKho | maSP | tenSP | soluong
+        return this.maKho + ";" + this.maSP + ";" + this.tenSP + ";" + this.soluong;
     }
 
     public static ChiTietKho fromString(String line) {
         try {
             String[] parts = line.split(";");
-            if (parts.length != 5) {
+            if (parts.length != 4) {
                 return null;
             }
             String maKho = parts[0];
-            String tenKho = parts[1];
-            String maSP = parts[2];
-            String tenSP = parts[3];
-            int soluong = Integer.parseInt(parts[4]);
+            String maSP = parts[1];
+            String tenSP = parts[2];
+            int soluong = Integer.parseInt(parts[3]);
 
-            return new ChiTietKho(maKho, tenKho, maSP, tenSP, soluong);
+            return new ChiTietKho(maKho, maSP, tenSP, soluong);
         } catch (Exception e) {
             System.out.println("Lỗi parse ChiTietKho: " + e.getMessage());
             return null;
