@@ -1,0 +1,13 @@
+KHO_SACH;SP001;Dac Nhan Tam;97
+KHO_SACH;SP002;Nha Gia Kim;49
+KHO_SACH;SP003;Nhung Nguoi Khon Kho;68
+KHO_SACH;SP004;Hoang Tu Be;67
+KHO_SACH;SP005;Cay Cam Ngot Cua Toi;70
+KHO_TC;SP006;Tap Chi Thoi Trang;80
+KHO_TC;SP007;Tap Chi Khoa Hoc;60
+KHO_TC;SP008;Tap Chi The Thao;70
+KHO_VPP;SP009;But bi Thien Long;485
+KHO_VPP;SP010;Vo Ke Ngang Campus;195
+KHO_VPP;SP011;But Chi 2B;280
+KHO_VPP;SP012;Cuc Tay;150
+KHO_VPP;SP013;Thuoc Ke;90

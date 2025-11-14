@@ -8,7 +8,7 @@ import main.util.*;
 
 public final class QuanLyKho implements ChucNang<Kho> {
 
-    private final String FILE_KHO = "kho.txt";
+    private final String FILE_KHO = "QuanLyCuaHangSach/data/kho.txt";
 
     private List<Kho> dsKho;
 

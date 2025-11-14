@@ -1,0 +1,3 @@
+KHO_SACH;Kho Sách
+KHO_TC;Kho Tạp Chí
+KHO_VPP;Kho Văn Phòng Phẩm

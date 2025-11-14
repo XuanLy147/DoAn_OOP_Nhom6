@@ -13,6 +13,7 @@ public class QuanLyKhachHang implements ChucNang<KhachHang> {
 
     public QuanLyKhachHang() {
         this.danhSachKhachHang = new ArrayList<>();
+        doctuFile();
     }
 
     @Override
@@ -126,7 +127,7 @@ public class QuanLyKhachHang implements ChucNang<KhachHang> {
 
     @Override
     public void xuat() {
-        System.out.println("Danh sách khách hàng:");
+        System.out.println("--- Danh sách khách hàng ---");
         for (KhachHang khachHang : danhSachKhachHang) {
             System.out.println("Mã KH: " + khachHang.getMaKH() +
                     ", Tên KH: " + khachHang.getTenKH() +

@@ -17,7 +17,7 @@ public class ChiTietKho {
 
     // Getter / Setter
     public String getMaKho() {
-        return maKho;
+        return this.maKho;
     }
 
     public void setMaKho(String maKho) {
@@ -25,7 +25,7 @@ public class ChiTietKho {
     }
 
     public String getMaSP() {
-        return maSP;
+        return this.maSP;
     }
 
     public void setMaSP(String maSP) {
@@ -33,7 +33,7 @@ public class ChiTietKho {
     }
 
     public String getTenSP() {
-        return tenSP;
+        return this.tenSP;
     }
 
     public void setTenSP(String tenSP) {
@@ -41,7 +41,7 @@ public class ChiTietKho {
     }
 
     public int getSoLuong() {
-        return soluong;
+        return this.soluong;
     }
 
     public void setSoLuong(int soluong) {

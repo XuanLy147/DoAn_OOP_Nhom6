@@ -7,10 +7,13 @@ import main.service.Interface.ChucNang;
 
 public class QuanLySanPham implements ChucNang<SanPham> {
 
-    private List<SanPham> dsSanPham = new ArrayList<>();
-    private final String FILE_NAME = "sanpham.txt";
+    private List<SanPham> dsSanPham;
+    private final String FILE_NAME = "QuanLyCuaHangSach/data/sanpham.txt";
 
-    
+    public QuanLySanPham() {
+        dsSanPham = new ArrayList<>();
+        doctuFile();
+    }
     // THÊM SẢN PHẨM
     
     @Override
@@ -57,7 +60,7 @@ public class QuanLySanPham implements ChucNang<SanPham> {
     @Override
     public SanPham tim(String ma) {
         for (SanPham sp : dsSanPham) {
-            if (sp.getMaSP().equalsIgnoreCase(ma)) {
+            if (sp.getMaSP().equals(ma)) {
                 return sp;
             }
         }
@@ -106,7 +109,7 @@ public class QuanLySanPham implements ChucNang<SanPham> {
         try (BufferedReader br = new BufferedReader(new FileReader(FILE_NAME))) {
             String line;
             while ((line = br.readLine()) != null) {
-                String[] parts = line.split(",");
+                String[] parts = line.split(";");
                 if (parts.length == 4) {
                     String loai = parts[0].trim();
                     String ma = parts[1].trim();

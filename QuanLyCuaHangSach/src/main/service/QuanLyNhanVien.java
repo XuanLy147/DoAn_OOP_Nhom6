@@ -18,6 +18,7 @@ public class QuanLyNhanVien implements ChucNang<NhanVien> {
     public QuanLyNhanVien() {
         this.danhSachNVKho = new ArrayList<>();
         this.danhSachNVThuNgan = new ArrayList<>();
+        doctuFile();
     }
 
     @Override

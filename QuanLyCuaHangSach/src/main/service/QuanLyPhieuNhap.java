@@ -9,8 +9,8 @@ import java.util.*;
 
 public final class QuanLyPhieuNhap implements ChucNang<PhieuNhap> {
 
-    private final String FILE_PN = "data/phieunhap.txt";
-    private final String FILE_CT_PN = "data/chitiet_phieunhap.txt";
+    private final String FILE_PN = "QuanLyCuaHangSach/data/phieunhap.txt";
+    private final String FILE_CT_PN = "QuanLyCuaHangSach/data/chitiet_phieunhap.txt";
 
     private List<PhieuNhap> dsPhieuNhap;
 
@@ -27,8 +27,9 @@ public final class QuanLyPhieuNhap implements ChucNang<PhieuNhap> {
     // Chức năng
     @Override
     public void them(PhieuNhap pn) {
-        dsPhieuNhap.add(pn);
-        ghiPhieuNhap();
+        if (themHopLe(pn)) {
+            dsPhieuNhap.add(pn);
+        }
     }
 
     @Override
@@ -159,15 +160,7 @@ public final class QuanLyPhieuNhap implements ChucNang<PhieuNhap> {
         }
     }
 
-    private void ghiPhieuNhap() {
-        List<String> linesPN = new ArrayList<>();
-        for (PhieuNhap p : dsPhieuNhap) {
-            linesPN.add(p.toString());
-        }
-        FileHelper.ghiFile(FILE_PN, linesPN);
-    }
-
-    public boolean themChiTietVaoPhieuNhap(String maPN, ChiTietPhieuNhap ctMoi, QuanLyKho qlKho) {
+    public boolean themChiTietVaoPhieuNhap(String maPN, ChiTietPhieuNhap ctMoi, QuanLyChiTietKho qlctKho) {
         // Tìm phiếu nhập
         PhieuNhap pn = tim(maPN);
         if (pn == null) {
@@ -185,7 +178,7 @@ public final class QuanLyPhieuNhap implements ChucNang<PhieuNhap> {
         }
 
         // Nếu ổn thì cộng hàng vào kho
-        qlKho.thaydoiTonKho(ctMoi.getMaSP(), ctMoi.getSoLuong());
+        qlctKho.thaydoiTonKho(ctMoi.getMaSP(), ctMoi.getSoLuong());
 
         // Thêm chi tiết vào ĐỐI TƯỢNG Phiếu nhập
         pn.themChiTiet(ctMoi);

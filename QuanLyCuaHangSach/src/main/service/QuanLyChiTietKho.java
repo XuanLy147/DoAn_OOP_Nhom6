@@ -8,11 +8,16 @@ import main.util.FileHelper;
 
 public final class QuanLyChiTietKho implements ChucNang<ChiTietKho> {
 
-    private List<ChiTietKho> danhSachKho = new ArrayList<>();
-    private final String FILE_NAME = "chitiet_kho.txt";
+    private List<ChiTietKho> danhSachKho;
+    private final String FILE_NAME = "QuanLyCuaHangSach/data/chitiet_kho.txt";
 
     public List<ChiTietKho> getDanhSachKho() {
         return this.danhSachKho;
+    }
+
+    public QuanLyChiTietKho() {
+        danhSachKho = new ArrayList<>();
+        doctuFile();
     }
 
     // Thêm sản phẩm
@@ -20,7 +25,6 @@ public final class QuanLyChiTietKho implements ChucNang<ChiTietKho> {
     public void them(ChiTietKho obj) {
         if (themHopLe(obj)) {
             danhSachKho.add(obj);
-            ghivaoFile();
         }
     }
 
@@ -140,7 +144,7 @@ public final class QuanLyChiTietKho implements ChucNang<ChiTietKho> {
     public int kiemTraTonKho(String maSP) {
         ChiTietKho sp = tim(maSP);
         if (sp == null) {
-            return -1; // không tìm thấy
+            return -36; // không tìm thấy
         }
         return sp.getSoLuong();
     }

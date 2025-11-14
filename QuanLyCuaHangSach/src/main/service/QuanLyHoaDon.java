@@ -9,8 +9,8 @@ import java.util.*;
 
 public final class QuanLyHoaDon implements ChucNang<HoaDon> {
 
-    private final String FILE_HD = "data/hoadon.txt";
-    private final String FILE_CT_HD = "data/chitiet_hoadon.txt";
+    private final String FILE_HD = "QuanLyCuaHangSach/data/hoadon.txt";
+    private final String FILE_CT_HD = "QuanLyCuaHangSach/data/chitiet_hoadon.txt";
 
     private List<HoaDon> dsHoaDon;
 
@@ -27,8 +27,9 @@ public final class QuanLyHoaDon implements ChucNang<HoaDon> {
     // Chức năng
     @Override
     public void them(HoaDon hd) {
-        dsHoaDon.add(hd);
-        ghivaoFile();
+        if (themHopLe(hd)) {
+            dsHoaDon.add(hd);
+        }
     }
 
     @Override
@@ -129,7 +130,8 @@ public final class QuanLyHoaDon implements ChucNang<HoaDon> {
         } else {
             for (ChiTietHoaDon ct : hd.getdsChiTietHD()) {
                 System.out.println(
-                        String.format("  + Mã SP: %-10s | Tên SP: %-10s |SL: %-3d | Đơn giá: %-10.0f | Thành tiền: %-10.0f",
+                        String.format(
+                                "  + Mã SP: %-10s | Tên SP: %-10s |SL: %-3d | Đơn giá: %-10.0f | Thành tiền: %-10.0f",
                                 ct.getMaSP(),
                                 ct.getTenSP(),
                                 ct.getSoLuong(),
@@ -152,7 +154,7 @@ public final class QuanLyHoaDon implements ChucNang<HoaDon> {
         }
     }
 
-    public boolean themChiTietVaoHoaDon(String maHD, ChiTietHoaDon ctMoi, QuanLyKho qlKho) {
+    public boolean themChiTietVaoHoaDon(String maHD, ChiTietHoaDon ctMoi, QuanLyChiTietKho qlKho) {
         // Tìm hóa đơn
         HoaDon hd = tim(maHD);
         if (hd == null) {

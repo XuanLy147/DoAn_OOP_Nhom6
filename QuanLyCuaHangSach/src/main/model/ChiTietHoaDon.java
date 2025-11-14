@@ -3,16 +3,16 @@ package main.model;
 public class ChiTietHoaDon {
 
     private String maHD;
-    private String tenSP;
     private String maSP;
+    private String tenSP;
     private int soLuong;
     private double donGia;
 
     // CONSTRUCTOR
-    public ChiTietHoaDon(String maHD, String tenSP, String maSP, int soLuong, double donGia) {
+    public ChiTietHoaDon(String maHD, String maSP, String tenSP, int soLuong, double donGia) {
         this.maHD = maHD;
-        this.tenSP = tenSP;
         this.maSP = maSP;
+        this.tenSP = tenSP;
         this.soLuong = soLuong;
         this.donGia = donGia;
     }
@@ -64,7 +64,7 @@ public class ChiTietHoaDon {
 
     @Override
     public String toString() {
-        return this.maHD + ";" + this.tenSP + ";" + this.maSP + ";" + this.soLuong + ";" + this.donGia;
+        return this.maHD + ";" + this.maSP + ";" + this.tenSP + ";" + this.soLuong + ";" + this.donGia;
     }
 
     public static ChiTietHoaDon fromString(String line) {
@@ -74,12 +74,12 @@ public class ChiTietHoaDon {
                 return null;
             }
             String maHD = parts[0];
-            String tenSP = parts[1];
-            String maSP = parts[2];
+            String maSP = parts[1];
+            String tenSP = parts[2];
             int soLuong = Integer.parseInt(parts[3]);
             double donGia = Double.parseDouble(parts[4]);
 
-            return new ChiTietHoaDon(maHD, tenSP, maSP, soLuong, donGia);
+            return new ChiTietHoaDon(maHD, maSP, tenSP, soLuong, donGia);
         } catch (Exception e) {
             System.out.println("Lỗi parse ChiTietHoaDon: " + e.getMessage());
             return null;
