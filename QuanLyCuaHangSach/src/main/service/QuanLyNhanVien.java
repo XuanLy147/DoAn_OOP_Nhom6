@@ -154,7 +154,7 @@ public class QuanLyNhanVien implements ChucNang<NhanVien> {
                 danhSachNVThuNgan.add(tn);
         }
         danhSachNVKho.clear();
-        List<String> linesk = FileHelper.docFile(FILE_PATH2);
+        List<String> linesk = FileHelper.docFile(FILE_PATH1);
         for (String line : linesk) {
             NhanVienKho k = NhanVienKho.fromString(line);
             if (k != null)
