@@ -1,0 +1,13 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Launch Main (Fix UTF-8)",
+            "request": "launch",
+            "mainClass": "main.main.Main",
+            "projectName": "QuanLyCuaHangSach", // <-- Tên project của bro
+            "vmArgs": "-Dfile.encoding=UTF-8" // <-- Dòng này fix lỗi TV
+        }
+    ]
+}
