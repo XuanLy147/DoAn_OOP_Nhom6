@@ -59,6 +59,19 @@ public final class QuanLyHoaDon implements ChucNang<HoaDon> {
     }
 
     @Override
+    public void xuat() {
+        System.out.println("--- DANH SÁCH HÓA ĐƠN ---");
+        if (dsHoaDon.isEmpty()) {
+            System.out.println("Chưa có hóa đơn nào.");
+            return;
+        }
+
+        for (HoaDon hd : dsHoaDon) {
+            inChiTietHoaDon(hd);
+        }
+    }
+
+    @Override
     public void doctuFile() {
 
         dsHoaDon.clear();
@@ -138,27 +151,6 @@ public final class QuanLyHoaDon implements ChucNang<HoaDon> {
             inChiTietHoaDon(hdCanXuat);
         }
     }
-
-    @Override
-    public void xuat() {
-        System.out.println("--- DANH SÁCH HÓA ĐƠN ---");
-        if (dsHoaDon.isEmpty()) {
-            System.out.println("Chưa có hóa đơn nào.");
-            return;
-        }
-
-        for (HoaDon hd : dsHoaDon) {
-            inChiTietHoaDon(hd);
-        }
-    }
-
-    // private void ghiHoaDon() {
-    //     List<String> linesHD = new ArrayList<>();
-    //     for (HoaDon hd : dsHoaDon) {
-    //         linesHD.add(hd.toString());
-    //     }
-    //     FileHelper.ghiFile(FILE_HD, linesHD);
-    // }
 
     public boolean themChiTietVaoHoaDon(String maHD, ChiTietHoaDon ctMoi, QuanLyKho qlKho) {
         // Tìm hóa đơn
