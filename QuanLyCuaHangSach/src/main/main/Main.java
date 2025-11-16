@@ -233,7 +233,7 @@ public class Main {
                     System.out.println("nhap ten khach hang ");
                     String tenkh = scanner.sc.nextLine();
                     System.out.println("nhap so dien thoai khach hang ");
-                    double sdt = scanner.sc.nextDouble();
+                    String sdt = scanner.sc.nextLine();
                     System.out.println("nhap dia chi khach hang ");
                     String diachi = scanner.sc.nextLine();
                     System.out.println("nhap diem tich luy cua khach hang ");
@@ -247,7 +247,7 @@ public class Main {
                     System.out.println("nhap ten khach hang ");
                     String tenkh = scanner.sc.nextLine();
                     System.out.println("nhap so dien thoai khach hang ");
-                    double sdt = scanner.sc.nextDouble();
+                    String sdt = scanner.sc.nextLine();
                     System.out.println("nhap dia chi khach hang ");
                     String diachi = scanner.sc.nextLine();
                     System.out.println("nhap diem tich luy cua khach hang ");
@@ -261,7 +261,7 @@ public class Main {
                     System.out.println("nhap ten khach hang ");
                     String tenkh = scanner.sc.nextLine();
                     System.out.println("nhap so dien thoai khach hang ");
-                    double sdt = scanner.sc.nextDouble();
+                    String sdt = scanner.sc.nextLine();
                     System.out.println("nhap dia chi khach hang ");
                     String diachi = scanner.sc.nextLine();
                     System.out.println("nhap diem tich luy cua khach hang ");

@@ -9,7 +9,8 @@ import java.util.List;
 import main.util.FileHelper;
 
 public class QuanLyKhachHang implements ChucNang<KhachHang> {
-    private ArrayList<KhachHang> danhSachKhachHang;
+    private final ArrayList<KhachHang> danhSachKhachHang;
+    final String FILE_PATH2 = "QuanLyCuaHangSach/data/khachhang.txt";
 
     public QuanLyKhachHang() {
         this.danhSachKhachHang = new ArrayList<>();
@@ -28,10 +29,13 @@ public class QuanLyKhachHang implements ChucNang<KhachHang> {
     @Override
     public void xoa(KhachHang obj) {
         if (!xoaHopLe(obj)) {
-            System.out.println("Lỗi: Khách hàng không tồn tại. Không thể xóa khách hàng.");
+            System.out.println("khong tim thay khach hang de xoa");
             return;
         }
-        danhSachKhachHang.remove(obj);
+        boolean daxoa = danhSachKhachHang.removeIf(kh -> kh.getMaKH().equals(obj.getMaKH()));
+        if (daxoa) {
+            System.out.println("Xóa khách hàng " + obj.getMaKH() + " thành công.");
+        }
     }
 
     @Override
@@ -50,7 +54,7 @@ public class QuanLyKhachHang implements ChucNang<KhachHang> {
                 khachHangCu.setDiemTichluy(objMoi.getDiemTichluy());
 
                 timThay = true;
-                break; 
+                break;
             }
         }
 
@@ -63,17 +67,32 @@ public class QuanLyKhachHang implements ChucNang<KhachHang> {
 
     @Override
     public boolean xoaHopLe(KhachHang obj) {
-        return danhSachKhachHang.contains(obj);
+        String maKH = obj.getMaKH();
+        if (maKH == null || maKH.isEmpty()) {
+            return false;
+        }
+        for (KhachHang KH : danhSachKhachHang) {
+            if (KH.getMaKH().equals(maKH)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
     public boolean themHopLe(KhachHang obj) {
+        if (obj.getMaKH() == null || obj.getMaKH().isEmpty()) {
+            return false;
+        }
+        if (obj.getTenKH() == null || obj.getTenKH().isEmpty()) {
+            return false;
+        }
         for (KhachHang khachHang : danhSachKhachHang) {
             if (khachHang.getMaKH().equals(obj.getMaKH())) {
-                return false; 
+                return false;
             }
         }
-        return true; 
+        return true;
     }
 
     @Override
@@ -83,7 +102,7 @@ public class QuanLyKhachHang implements ChucNang<KhachHang> {
                 return khachHang;
             }
         }
-        return null; 
+        return null;
     }
 
     @Override
@@ -93,35 +112,18 @@ public class QuanLyKhachHang implements ChucNang<KhachHang> {
 
     @Override
     public void doctuFile() {
-        final String FILE_PATH1 = "khachhang.txt";
-        final String DELIMITER = "\\|"; 
-        List<String> lines = FileHelper.docFile(FILE_PATH1);
-
-        for (String line : lines) {
-            if (line.isEmpty()) {
-                continue;
-            }
-
-            String[] parts = line.split(DELIMITER);
-            if (parts.length != 5) {
-                System.out.println("Dữ liệu không hợp lệ: " + line);
-                continue;
-            }
-            String maKH = parts[0];
-            String tenKH = parts[1];
-            double SDT = Double.parseDouble(parts[2]);
-            String diaChi = parts[3];
-            double diemTichluy = Double.parseDouble(parts[4]);
-
-            KhachHang khachHang = new KhachHang(maKH, tenKH, SDT, diaChi, diemTichluy);
-            danhSachKhachHang.add(khachHang);
+        danhSachKhachHang.clear();
+        List<String> lineskh = FileHelper.docFile(FILE_PATH2);
+        for (String line : lineskh) {
+            KhachHang kh = KhachHang.fromString(line);
+            if (kh != null)
+                danhSachKhachHang.add(kh);
         }
     };
 
     @Override
     public void ghivaoFile() {
-        final String FILE_PATH1 = "khachhang.txt";
-        FileHelper.ghiFile(FILE_PATH1, danhSachKhachHang);
+        FileHelper.ghiFile(FILE_PATH2, danhSachKhachHang);
         System.out.println("da ghi file khach hang");
     };
 
