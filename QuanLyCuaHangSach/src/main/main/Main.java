@@ -174,6 +174,7 @@ public class Main {
         int c;
         do {
             System.out.println("\n--- MENU QUẢN LÝ SẢN PHẨM ---");
+            System.out.println("Lưu ý: thêm, xóa, sửa sẽ ảnh hưởng tới danh mục sản phẩm và chi tiết kho!");
             System.out.println("1. Thêm sản phẩm");
             System.out.println("2. Sửa sản phẩm");
             System.out.println("3. Xoá sản phẩm");
