@@ -30,6 +30,12 @@ public class QuanLyNhanVien implements ChucNang<NhanVien> {
                 danhSachNVKho.add((NhanVienKho) obj);
             }
         }
+        else {
+            System.out.println("Lỗi: Mã nhân viên " + obj.getMaNV() + " đã tồn tại hoặc thông tin không hợp lệ.");
+            return;
+        }
+
+        ghivaoFile();
     }
     
     @Override
@@ -82,6 +88,7 @@ public class QuanLyNhanVien implements ChucNang<NhanVien> {
 
         if (timThay) {
             System.out.println("Cập nhật thông tin nhân viên có mã " + maNVCanSua + " thành công.");
+            ghivaoFile();
         } else {
             System.out.println("Lỗi: Không tìm thấy nhân viên có mã " + maNVCanSua + " để sửa.");
         }
@@ -97,11 +104,13 @@ public class QuanLyNhanVien implements ChucNang<NhanVien> {
         daxoa = danhSachNVThuNgan.removeIf(nv -> nv.getMaNV().equals(obj.getMaNV()));
         if (daxoa) {
             System.out.println("Xóa nhân viên " + obj.getMaNV() + " thành công.");
+            ghivaoFile();
             return;
         }
         daxoa = danhSachNVKho.removeIf(nv -> nv.getMaNV().equals(obj.getMaNV()));
         if (daxoa) {
             System.out.println("Xóa nhân viên " + obj.getMaNV() + " thành công.");
+            ghivaoFile();
         } else {
             System.out.println("Không tìm thấy nhân viên " + obj.getMaNV() + " trong danh sách đã chọn.");
         }

@@ -568,8 +568,8 @@ public class Main {
                     }
                     if (choice.equals("thu ngan")) {
                         System.out.println("nhap so ngay nghi ");
-                        double hesonangnhoc = scanner.sc.nextDouble();
-                        NhanVienKho nvtn = new NhanVienKho(manv, tennv, ngaysinh, hesonangnhoc);
+                        int songaynghi = scanner.sc.nextInt();
+                        NhanVienThuNgan nvtn = new NhanVienThuNgan(manv, tennv, ngaysinh, songaynghi);
                         qlnv.them(nvtn);
 
                     }
@@ -591,8 +591,8 @@ public class Main {
                     }
                     if (choice.equals("thu ngan")) {
                         System.out.println("nhap so ngay nghi ");
-                        double hesonangnhoc = scanner.sc.nextDouble();
-                        NhanVienKho nvtn = new NhanVienKho(manv, tennv, ngaysinh, hesonangnhoc);
+                        int songaynghi = scanner.sc.nextInt();
+                        NhanVienThuNgan nvtn = new NhanVienThuNgan(manv, tennv, ngaysinh, songaynghi);
                         qlnv.sua(nvtn);
                     }
                 }
@@ -613,15 +613,18 @@ public class Main {
                     }
                     if (choice.equals("thu ngan")) {
                         System.out.println("nhap so ngay nghi ");
-                        double hesonangnhoc = scanner.sc.nextDouble();
-                        NhanVienKho nvtn = new NhanVienKho(manv, tennv, ngaysinh, hesonangnhoc);
+                        int songaynghi = scanner.sc.nextInt();
+                        NhanVienThuNgan nvtn = new NhanVienThuNgan(manv, tennv, ngaysinh, songaynghi);
                         qlnv.xoa(nvtn);
                     }
                 }
                 case 4 -> {
                     System.out.println("nhap tieu chi tim");
                     String tieuchi = scanner.sc.nextLine();
+                    if(qlnv.tim(tieuchi) != null)
                     System.out.println(qlnv.tim(tieuchi).toString());
+                    else
+                    System.out.println("Không tìm thấy nhân viên!");
                 }
                 case 5 -> {
                     qlnv.xuat();
