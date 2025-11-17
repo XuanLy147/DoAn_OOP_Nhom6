@@ -15,7 +15,7 @@ public class QuanLySanPham implements ChucNang<SanPham> {
         doctuFile();
     }
     // THÊM SẢN PHẨM
-    
+
     @Override
     public void them(SanPham sp) {
         if (themHopLe(sp)) {
@@ -26,9 +26,8 @@ public class QuanLySanPham implements ChucNang<SanPham> {
         }
     }
 
-    
     // SỬA SẢN PHẨM
-    
+
     @Override
     public void sua(SanPham spMoi) {
         SanPham spCu = tim(spMoi.getMaSP());
@@ -41,7 +40,6 @@ public class QuanLySanPham implements ChucNang<SanPham> {
         }
     }
 
-    
     // XÓA SẢN PHẨM
     
     @Override
@@ -54,9 +52,8 @@ public class QuanLySanPham implements ChucNang<SanPham> {
         }
     }
 
-    
     // TÌM SẢN PHẨM THEO MÃ
-    
+
     @Override
     public SanPham tim(String ma) {
         for (SanPham sp : dsSanPham) {
@@ -67,9 +64,8 @@ public class QuanLySanPham implements ChucNang<SanPham> {
         return null;
     }
 
-    
     // XUẤT DANH SÁCH
-    
+
     @Override
     public void xuat() {
         if (dsSanPham.isEmpty()) {
@@ -82,16 +78,14 @@ public class QuanLySanPham implements ChucNang<SanPham> {
         }
     }
 
-    
     // THỐNG KÊ
-    
+
     @Override
     public void thongKe() {
     }
 
-    
     // KIỂM TRA HỢP LỆ
-    
+
     @Override
     public boolean themHopLe(SanPham sp) {
         return tim(sp.getMaSP()) == null;
@@ -100,9 +94,9 @@ public class QuanLySanPham implements ChucNang<SanPham> {
     @Override
     public boolean xoaHopLe(SanPham sp) {
         return tim(sp.getMaSP()) != null;
-    }    
+    }
     // ĐỌC FILE
-    
+
     @Override
     public void doctuFile() {
         dsSanPham.clear();
@@ -115,7 +109,7 @@ public class QuanLySanPham implements ChucNang<SanPham> {
                     String ma = parts[1].trim();
                     String ten = parts[2].trim();
                     double gia = Double.parseDouble(parts[3].trim());
-                    dsSanPham.add(new SanPham(loai , ma, ten, gia));
+                    dsSanPham.add(new SanPham(loai, ma, ten, gia));
                 }
             }
             System.out.println(" Đọc dữ liệu từ file thành công!");
@@ -126,14 +120,13 @@ public class QuanLySanPham implements ChucNang<SanPham> {
         }
     }
 
-    
     // GHI FILE
-    
+
     @Override
     public void ghivaoFile() {
         try (PrintWriter pw = new PrintWriter(new FileWriter(FILE_NAME))) {
             for (SanPham sp : dsSanPham) {
-                pw.printf("%s,%s,%s,%.2f",
+                pw.printf("%s;%s;%s;%.2f\n",
                         sp.getLoaiSP(), sp.getMaSP(), sp.getTenSP(), sp.getGia());
             }
             System.out.println(" Ghi dữ liệu vào file thành công!");

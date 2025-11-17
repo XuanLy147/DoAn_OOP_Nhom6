@@ -195,10 +195,9 @@ public class QuanLyNhanVien implements ChucNang<NhanVien> {
         for (NhanVien nv2 : danhSachNVKho) {
             if (nv2.getMaNV().equals(obj.getMaNV())) {
                 return false;
-            } else
-                return true;
+            }
         }
-        return false;
+        return true;
     }
 
     @Override

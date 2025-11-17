@@ -30,6 +30,7 @@ public final class QuanLyHoaDon implements ChucNang<HoaDon> {
         if (themHopLe(hd)) {
             dsHoaDon.add(hd);
         }
+        ghivaoFile();
     }
 
     @Override
@@ -180,6 +181,7 @@ public final class QuanLyHoaDon implements ChucNang<HoaDon> {
 
         // Nếu ổn thì trừ kho
         qlKho.thaydoiTonKho(ctMoi.getMaSP(), -ctMoi.getSoLuong());
+        qlKho.ghivaoFile();
 
         // Thêm chi tiết vào ĐỐI TƯỢNG Hóa đơn
         hd.themChiTiet(ctMoi);
@@ -191,16 +193,16 @@ public final class QuanLyHoaDon implements ChucNang<HoaDon> {
     }
 
     // Cộng điểm tích lũy cho khách hàng sau khi thanh toán
-    public void capNhatDiemTichLuy(String maKH, double diemThem) {
-        QuanLyKhachHang qlKH = new QuanLyKhachHang();
-        qlKH.doctuFile();
-
+    public void capNhatDiemTichLuy(String maKH, double diemThem, QuanLyKhachHang qlKH) {
         // Tìm khách hàng
         main.model.KhachHang kh = qlKH.tim(maKH);
         if (kh != null) {
             kh.themDiem(diemThem);
             qlKH.ghivaoFile();
+            System.out.println("Đã cập nhật điểm cho KH: " + maKH);
+            return;
         }
+        System.out.println("Lỗi: Không tìm thấy KH " + maKH);
     }
 
     @Override

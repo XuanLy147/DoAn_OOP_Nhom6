@@ -31,7 +31,7 @@ public final class QuanLyChiTietKho implements ChucNang<ChiTietKho> {
     // thêm hợp lệ
     @Override
     public boolean themHopLe(ChiTietKho obj) {
-        return obj != null && tim(obj.getMaSP()) == null && obj.getSoLuong() > 0;
+        return obj != null && tim(obj.getMaSP()) == null && obj.getSoLuong() >= 0;
     }
 
     // Sửa sản phẩm
@@ -144,7 +144,7 @@ public final class QuanLyChiTietKho implements ChucNang<ChiTietKho> {
     public int kiemTraTonKho(String maSP) {
         ChiTietKho sp = tim(maSP);
         if (sp == null) {
-            return -36; // không tìm thấy
+            return 0; // không tìm thấy
         }
         return sp.getSoLuong();
     }

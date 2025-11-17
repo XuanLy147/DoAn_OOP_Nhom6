@@ -30,6 +30,7 @@ public final class QuanLyPhieuNhap implements ChucNang<PhieuNhap> {
         if (themHopLe(pn)) {
             dsPhieuNhap.add(pn);
         }
+        ghivaoFile();
     }
 
     @Override
@@ -179,6 +180,7 @@ public final class QuanLyPhieuNhap implements ChucNang<PhieuNhap> {
 
         // Nếu ổn thì cộng hàng vào kho
         qlctKho.thaydoiTonKho(ctMoi.getMaSP(), ctMoi.getSoLuong());
+        qlctKho.ghivaoFile();
 
         // Thêm chi tiết vào ĐỐI TƯỢNG Phiếu nhập
         pn.themChiTiet(ctMoi);

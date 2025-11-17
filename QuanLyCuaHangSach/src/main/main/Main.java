@@ -64,6 +64,7 @@ public class Main {
             System.out.println("3. Tìm và xem chi tiết hoá đơn");
             System.out.println("4. Xem toàn bộ hóa đơn");
             System.out.println("5. Thống kê hoá đơn");
+            System.out.println("6. Cập nhật điểm tích lũy cho khách hàng");
             System.out.println("0. Lưu và quay về");
             System.out.print("Chọn: ");
             c = scanner.sc.nextInt();
@@ -80,10 +81,26 @@ public class Main {
                         return;
                     }
 
-                    System.out.print("Nhập mã nhân viên: ");
-                    String maNV = scanner.sc.nextLine();
-                    System.out.print("Nhập mã khách hàng: ");
-                    String maKH = scanner.sc.nextLine();
+                    String maNV;
+                    while (true) {
+                        System.out.print("Nhập mã nhân viên: ");
+                        maNV = scanner.sc.nextLine();
+                        if (qlnv.tim(maNV) != null) {
+                            break;
+                        }
+                        System.out.println("Lỗi: Mã nhân viên " + maNV + " không tồn tại. Vui lòng nhập lại.");
+                    }
+
+                    String maKH;
+                    while (true) {
+                        System.out.print("Nhập mã khách hàng: ");
+                        maKH = scanner.sc.nextLine();
+                        if (qlkh.tim(maKH) != null) {
+                            break;
+                        }
+                        System.out.println("Lỗi: Mã khách hàng " + maKH + " không tồn tại. Vui lòng nhập lại.");
+                    }
+
                     String ngayLap = java.time.LocalDate.now().format(dtf).toString();
 
                     HoaDon hdMoi = new HoaDon(maHD, ngayLap, maNV, maKH);
@@ -104,6 +121,10 @@ public class Main {
                     System.out.print("Nhập mã sản phẩm: ");
                     String maSP = scanner.sc.nextLine();
                     SanPham sp = qlsp.tim(maSP);
+                    if (sp == null) {
+                        System.out.println("Lỗi: Không tìm thấy sản phẩm có mã " + maSP);
+                        return;
+                    }
                     String tenSP = sp.getTenSP();
                     double donGia = sp.getGia();
 
@@ -126,6 +147,17 @@ public class Main {
                 case 5 -> {
                     System.out.println("--- Thống Kê Số Hóa Đơn Và Tổng Doanh Thu ---");
                     qlhd.thongKe();
+                }
+                case 6 -> {
+                    System.out.print("Nhập mã hóa đơn: ");
+                    String maHD = scanner.sc.nextLine();
+                    HoaDon hd = qlhd.tim(maHD);
+
+                    if (hd != null && hd.getMaKH() != null) {
+                        double diemThem = hd.tinhTongTien() / 50000;
+
+                        qlhd.capNhatDiemTichLuy(hd.getMaKH(), diemThem, qlkh);
+                    }
                 }
                 case 0 -> {
                     qlhd.ghivaoFile();
@@ -155,44 +187,97 @@ public class Main {
                 case 1 -> {
                     System.out.println("nhap ma san pham: ");
                     String masp = scanner.sc.nextLine();
+
+                    // Kiểm tra xem SP đã tồn tại ở BẤT CỨ ĐÂU chưa
+                    if (qlsp.tim(masp) != null) {
+                        System.out.println("Lỗi: Mã sản phẩm " + masp + " đã tồn tại trong danh mục!");
+                        break;
+                    }
+                    if (qlctKho.tim(masp) != null) {
+                        System.out.println("Lỗi: Mã sản phẩm " + masp + " đã tồn tại trong kho!");
+                        break;
+                    }
+
                     System.out.println("nhap ten san pham: ");
                     String tensp = scanner.sc.nextLine();
                     System.out.println("nhap loai san pham: ");
                     String loaisp = scanner.sc.nextLine();
                     System.out.println("nhap gia san pham: ");
                     double gia = scanner.sc.nextDouble();
+                    scanner.sc.nextLine(); // Chống trôi lệnh
+
+                    // Tạo đối tượng SP
                     SanPham sp = new SanPham(loaisp, masp, tensp, gia);
+
+                    // Thêm vào Quản lý Sản Phẩm (danh mục)
                     qlsp.them(sp);
+
+                    // Tạo và Thêm vào Quản lý Kho với số lượng 0
+                    System.out.println("Nhập tên kho để thêm sản phẩm: ");
+                    String maKho = scanner.sc.nextLine();
+                    ChiTietKho ctkMoi = new ChiTietKho(maKho, masp, tensp, 0);
+                    qlctKho.them(ctkMoi);
+
+                    // Lưu cả hai file ngay lập tức
+                    qlsp.ghivaoFile();
+                    qlctKho.ghivaoFile();
+
+                    System.out.println("Đã thêm " + masp + " vào danh mục và kho (SL=0).");
                 }
                 case 2 -> {
                     System.out.println("nhap ma san pham: ");
                     String masp = scanner.sc.nextLine();
-                    System.out.println("nhap ten san pham: ");
-                    String tensp = scanner.sc.nextLine();
-                    System.out.println("nhap loai san pham: ");
-                    String loaisp = scanner.sc.nextLine();
-                    System.out.println("nhap gia san pham: ");
-                    double gia = scanner.sc.nextDouble();
-                    SanPham sp = new SanPham(loaisp, masp, tensp, gia);
-                    qlsp.sua(sp);
-                }
-                case 3 -> {
-                    System.out.println("nhap ma san pham: ");
-                    String masp = scanner.sc.nextLine();
-                    System.out.println("nhap ten san pham: ");
-                    String tensp = scanner.sc.nextLine();
-                    System.out.println("nhap loai san pham: ");
-                    String loaisp = scanner.sc.nextLine();
-                    System.out.println("nhap gia san pham: ");
-                    double gia = scanner.sc.nextDouble();
-                    SanPham sp = new SanPham(loaisp, masp, tensp, gia);
-                    int tonKho = qlctKho.kiemTraTonKho(masp);
-                    if (tonKho > 0) {
-                        System.out.println("Lỗi: Không thể xóa SP " + masp + " vì vẫn còn tồn kho (" + tonKho + ").");
-                        System.out.println("Vui lòng xử lý (thanh lý/xả) tồn kho trước khi xóa.");
+
+                    SanPham spCu = qlsp.tim(masp);
+                    ChiTietKho ctkCu = qlctKho.tim(masp);
+
+                    if (spCu == null || ctkCu == null) {
+                        System.out.println("Lỗi: Không tìm thấy SP " + masp + " trong cả danh mục và kho.");
                         break;
                     }
-                    qlsp.xoa(sp);
+
+                    System.out.println("nhap ten san pham moi: ");
+                    String tensp = scanner.sc.nextLine();
+                    System.out.println("nhap loai san pham moi: ");
+                    String loaisp = scanner.sc.nextLine();
+                    System.out.println("nhap gia san pham moi: ");
+                    double gia = scanner.sc.nextDouble();
+                    scanner.sc.nextLine();
+
+                    // Sửa ở cả 2 nơi
+                    SanPham spMoi = new SanPham(loaisp, masp, tensp, gia);
+                    qlsp.sua(spMoi);
+
+                    ctkCu.setTenSP(tensp); // Cập nhật tên SP trong kho
+                    qlctKho.sua(ctkCu);
+
+                    // Lưu cả 2 file
+                    qlsp.ghivaoFile();
+                    qlctKho.ghivaoFile();
+                }
+                case 3 -> {
+                    System.out.println("nhap ma san pham can xoa: ");
+                    String masp = scanner.sc.nextLine();
+
+
+                    // Kiểm tra tồn kho
+                    int tonKho = qlctKho.kiemTraTonKho(masp);
+
+                    if (tonKho > 0) {
+                        System.out.println("Lỗi: Không thể xóa SP " + masp + " vì vẫn còn tồn kho (" + tonKho + ").");
+                        break;
+                    }
+
+                    // Nếu tồn kho <= 0, cho phép xóa
+                    System.out.println("Xóa SP " + masp + " khỏi danh mục...");
+                    qlsp.xoa(qlsp.tim(masp));
+
+                    System.out.println("Xóa SP " + masp + " khỏi kho...");
+                    qlctKho.xoa(qlctKho.tim(masp)); // Xóa luôn trong kho
+
+                    // Lưu cả 2 file
+                    qlsp.ghivaoFile();
+                    qlctKho.ghivaoFile();
                 }
                 case 4 -> {
                     System.out.println("nhap ma san pham: ");
@@ -345,7 +430,14 @@ public class Main {
                 case 4 -> {
                     System.out.println("nhap ma san pham: ");
                     String masp = scanner.sc.nextLine();
-                    qlctKho.tim(masp);
+                    ChiTietKho ctk = qlctKho.tim(masp);
+
+                    if (ctk == null) {
+                        System.out.println("Lỗi: Không tìm thấy SP " + masp + " trong kho");
+                    } else {
+                        System.out.println("--- Chi Tiết Sản Phẩm Trong Kho ---");
+                        System.out.println(ctk.toString());
+                    }
                 }
                 case 5 -> {
                     System.out.println("--- Toàn bộ tồn kho ---");
@@ -387,8 +479,16 @@ public class Main {
                         return;
                     }
 
-                    System.out.print("Nhập mã Nhân viên: ");
-                    String maNV = scanner.sc.nextLine();
+                    String maNV;
+                    while (true) {
+                        System.out.print("Nhập mã nhân viên: ");
+                        maNV = scanner.sc.nextLine();
+                        if (qlnv.tim(maNV) != null) {
+                            break;
+                        }
+                        System.out.println("Lỗi: Mã nhân viên " + maNV + " không tồn tại. Vui lòng nhập lại.");
+                    }
+
                     String ngayLap = java.time.LocalDate.now().format(dtf).toString();
 
                     PhieuNhap pnMoi = new PhieuNhap(maPN, maNV, ngayLap);
@@ -410,6 +510,10 @@ public class Main {
                     String maSP = scanner.sc.nextLine();
 
                     SanPham sp = qlsp.tim(maSP);
+                    if (sp == null) {
+                        System.out.println("Lỗi: Không tìm thấy sản phẩm có mã " + maSP);
+                        return;
+                    }
                     String tenSP = sp.getTenSP();
                     System.out.println("Nhập giá nhập sản phẩm: ");
                     double giaNhap = scanner.sc.nextInt();
