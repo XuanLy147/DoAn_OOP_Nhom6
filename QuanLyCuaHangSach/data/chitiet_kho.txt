@@ -1,5 +1,5 @@
 KHO_SACH;SP001;Dac Nhan Tam;97
-KHO_SACH;SP002;Nha Gia Kim;59
+KHO_SACH;SP002;Nha Gia Kim;60
 KHO_SACH;SP003;Nhung Nguoi Khon Kho;68
 KHO_SACH;SP004;Hoang Tu Be;67
 KHO_SACH;SP005;Cay Cam Ngot Cua Toi;70

@@ -259,7 +259,6 @@ public class Main {
                     System.out.println("nhap ma san pham can xoa: ");
                     String masp = scanner.sc.nextLine();
 
-
                     // Kiểm tra tồn kho
                     int tonKho = qlctKho.kiemTraTonKho(masp);
 
@@ -382,52 +381,36 @@ public class Main {
         int c;
         do {
             System.out.println("\n--- MENU QUẢN LÝ KHO ---");
-            System.out.println("1. Thêm chi tiết kho");
-            System.out.println("2. Sửa chi tiết kho");
-            System.out.println("3. Xoá chi tiết kho");
-            System.out.println("4. Tìm chi tiết kho");
+            System.out.println("1. Sửa chi tiết kho");
+            System.out.println("2. Tìm chi tiết kho");
+            System.out.println("3. Xuất toàn bộ kho");
             System.out.println("0. Lưu và quay về");
             System.out.print("Chọn: ");
             c = scanner.sc.nextInt();
             scanner.sc.nextLine();
             switch (c) {
                 case 1 -> {
-                    System.out.println("nhap ma kho: ");
-                    String makho = scanner.sc.nextLine();
-                    System.out.println("nhap ma san pham: ");
+                    System.out.println("--- Cập nhật số lượng tồn kho ---");
+                    System.out.println("Nhập mã sản phẩm cần cập nhật: ");
                     String masp = scanner.sc.nextLine();
-                    System.out.println("nhap ten san pham: ");
-                    String tensp = scanner.sc.nextLine();
-                    System.out.println("nhap so luong: ");
+
+                    ChiTietKho ctk = qlctKho.tim(masp);
+                    if (ctk == null) {
+                        System.out.println("Lỗi: Không tìm thấy SP " + masp + " trong kho");
+                        break;
+                    }
+
+                    System.out.println("Sản phẩm: " + ctk.getTenSP() + " | Tồn kho CŨ: " + ctk.getSoLuong());
+                    System.out.println("Nhập số lượng mới: ");
                     int soluong = scanner.sc.nextInt();
-                    ChiTietKho ctk = new ChiTietKho(makho, masp, tensp, soluong);
-                    qlctKho.them(ctk);
+                    scanner.sc.nextLine();
+
+                    // Chỉ cập nhật số lượng
+                    ChiTietKho ctkMoi = new ChiTietKho(ctk.getMaKho(), masp, ctk.getTenSP(), soluong);
+                    qlctKho.sua(ctkMoi);
+                    System.out.println("Đã cập nhật số lượng cho " + masp + " thành " + soluong);
                 }
                 case 2 -> {
-                    System.out.println("nhap ma kho: ");
-                    String makho = scanner.sc.nextLine();
-                    System.out.println("nhap ma san pham: ");
-                    String masp = scanner.sc.nextLine();
-                    System.out.println("nhap ten san pham: ");
-                    String tensp = scanner.sc.nextLine();
-                    System.out.println("nhap so luong: ");
-                    int soluong = scanner.sc.nextInt();
-                    ChiTietKho ctk = new ChiTietKho(makho, masp, tensp, soluong);
-                    qlctKho.sua(ctk);
-                }
-                case 3 -> {
-                    System.out.println("nhap ma kho: ");
-                    String makho = scanner.sc.nextLine();
-                    System.out.println("nhap ma san pham: ");
-                    String masp = scanner.sc.nextLine();
-                    System.out.println("nhap ten san pham: ");
-                    String tensp = scanner.sc.nextLine();
-                    System.out.println("nhap so luong: ");
-                    int soluong = scanner.sc.nextInt();
-                    ChiTietKho ctk = new ChiTietKho(makho, masp, tensp, soluong);
-                    qlctKho.xoa(ctk);
-                }
-                case 4 -> {
                     System.out.println("nhap ma san pham: ");
                     String masp = scanner.sc.nextLine();
                     ChiTietKho ctk = qlctKho.tim(masp);
@@ -439,9 +422,9 @@ public class Main {
                         System.out.println(ctk.toString());
                     }
                 }
-                case 5 -> {
+                case 3 -> {
                     System.out.println("--- Toàn bộ tồn kho ---");
-                    qlctKho.xuat(); // (Giả sử bro có hàm xuat())
+                    qlctKho.xuat();
                 }
                 case 0 -> {
                     qlctKho.ghivaoFile(); // Quan trọng: Lưu file kho khi thoát
